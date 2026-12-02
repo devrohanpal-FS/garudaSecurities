@@ -2,7 +2,6 @@ import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
 import {
-  Shield,
   Phone,
   Mail,
   MapPin,
@@ -26,13 +25,12 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200">
           {/* Column 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center shadow-md shadow-brand-red/20 text-white">
-                <Shield className="w-6 h-6" />
-              </div>
-              <span className="font-heading font-extrabold text-2xl text-slate-900 tracking-wider">
-                GARUDA<span className="text-brand-red">SECURITIES</span>
-              </span>
+            <div className="flex items-center">
+              <img
+                src="/assets%20/images/logo.png"
+                alt="Garuda Security"
+                className="h-14 w-auto object-contain"
+              />
             </div>
 
             <p className="text-slate-600 text-sm leading-relaxed max-w-md">
@@ -46,7 +44,7 @@ export const Footer = () => {
               </div>
               <div className="flex items-center gap-1.5 text-xs text-slate-700 font-semibold bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>5-Year Warranty</span>
+                <span>1-Year Warranty</span>
               </div>
             </div>
 

@@ -10,7 +10,7 @@ export const GuaranteeBadges = () => {
     },
     {
       icon: ShieldCheck,
-      title: '5-Year Warranty',
+      title: '1-Year Warranty',
       desc: 'On-site hardware replacement & free labor warranty',
     },
     {

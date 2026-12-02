@@ -16,7 +16,7 @@ export const faqData = [
   },
   {
     question: 'What warranty is provided with GarudaSecurities installations?',
-    answer: 'We provide a 5-Year Comprehensive On-Site Warranty. This covers camera replacement, DVR repair, power adapter replacement, and zero labor/visit charges for 5 years.',
+    answer: 'We provide a 1-Year Comprehensive On-Site Warranty. This covers camera replacement, DVR repair, power adapter replacement, and zero labor/visit charges for 1 year.',
     category: 'Pricing & Warranty',
   },
   {

@@ -5,7 +5,7 @@ export const testimonialsData = [
     role: 'Managing Director, Apex Logistics',
     location: 'Cyber City, Gurgaon',
     rating: 5,
-    review: 'GarudaSecurities installed 48 4K IP Cameras and automatic boom barriers across our Gurgaon warehouse. Their cable neatness and 5-year warranty give us complete peace of mind. Highly recommended!',
+    review: 'GarudaSecurities installed 48 4K IP Cameras and automatic boom barriers across our Gurgaon warehouse. Their cable neatness and 1-year warranty give us complete peace of mind. Highly recommended!',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
     serviceUsed: 'Corporate IP CCTV & Boom Barrier',
     isVerified: true,

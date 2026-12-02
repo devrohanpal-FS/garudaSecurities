@@ -8,7 +8,7 @@ export const SEOHead = ({ title, description }) => {
   const { selectedCity } = useCity();
 
   const defaultTitle = `GarudaSecurities | #1 CCTV Camera & Security Systems Installation in ${selectedCity.name}`;
-  const defaultDesc = `India's premier CCTV camera installation, IP surveillance, biometric attendance, fire alarms & AMC maintenance company serving ${selectedCity.name} NCR. 5-Year Warranty & Same Day Installation.`;
+  const defaultDesc = `India's premier CCTV camera installation, IP surveillance, biometric attendance, fire alarms & AMC maintenance company serving ${selectedCity.name} NCR. 1-Year Warranty & Same Day Installation.`;
 
   const pageTitle = title || defaultTitle;
   const pageDesc = description || defaultDesc;

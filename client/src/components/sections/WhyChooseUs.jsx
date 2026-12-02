@@ -24,8 +24,8 @@ export const WhyChooseUs = () => {
     },
     {
       icon: ShieldCheck,
-      title: '5-Year Comprehensive Warranty',
-      desc: 'Complete hardware replacement and zero visit fees for 5 years. Unmatched peace of mind for your investment.',
+      title: '1-Year Comprehensive Warranty',
+      desc: 'Complete hardware replacement and zero visit fees for 1 year. Unmatched peace of mind for your investment.',
     },
     {
       icon: CheckCircle,

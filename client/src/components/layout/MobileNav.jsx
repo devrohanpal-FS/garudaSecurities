@@ -1,7 +1,7 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
-import { X, Phone, MessageSquare, MapPin, ChevronRight, Shield } from 'lucide-react';
+import { X, Phone, MessageSquare, MapPin, ChevronRight } from 'lucide-react';
 
 export const MobileNav = ({ isOpen, onClose }) => {
   const { selectedCity, setSelectedCity, citiesData } = useCity();
@@ -13,16 +13,12 @@ export const MobileNav = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 lg:hidden bg-white/98 backdrop-blur-xl text-slate-900 flex flex-col justify-between overflow-y-auto">
       <div className="p-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-          <div className="flex items-center gap-2">
-            <div className="bg-brand-red p-2 rounded-lg text-white">
-              <Shield className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="font-heading font-extrabold text-lg text-slate-900 tracking-wider">
-                GARUDA<span className="text-brand-red">SECURITIES</span>
-              </span>
-              <p className="text-[10px] text-slate-500">Delhi NCR Security Expert</p>
-            </div>
+          <div className="flex items-center">
+            <img
+              src="/assets%20/images/logo.png"
+              alt="Garuda Security"
+              className="h-12 w-auto object-contain"
+            />
           </div>
           <button
             onClick={onClose}

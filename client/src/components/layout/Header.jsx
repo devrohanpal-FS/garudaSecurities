@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useScroll } from '../../hooks/useScroll';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { MegaMenu } from './MegaMenu';
 import { MobileNav } from './MobileNav';
 import {
-  Shield,
   Phone,
   MessageSquare,
   MapPin,
@@ -22,13 +21,46 @@ export const Header = () => {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
+  const closeTimeoutRef = useRef(null);
+
+  const openMegaMenu = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setIsMegaMenuOpen(true);
+  };
+
+  const scheduleCloseMegaMenu = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsMegaMenuOpen(false);
+      closeTimeoutRef.current = null;
+    }, 150);
+  };
+
+  const closeMegaMenuImmediately = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setIsMegaMenuOpen(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
+  }, []);
 
   return (
     <>
       {/* Backdrop Blur Overlay when MegaMenu is open */}
       {isMegaMenuOpen && (
         <div
-          onClick={() => setIsMegaMenuOpen(false)}
+          onClick={closeMegaMenuImmediately}
           className="fixed inset-0 bg-slate-950/30 backdrop-blur-md z-30 transition-all duration-300 animate-fade-in"
         />
       )}
@@ -45,30 +77,24 @@ export const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <a href="#" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-red to-red-700 flex items-center justify-center shadow-md shadow-brand-red/20 group-hover:scale-105 transition-all">
-                <Shield className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <div className="font-heading font-extrabold text-lg sm:text-xl text-slate-900 tracking-wider leading-none">
-                  GARUDA<span className="text-brand-red">SECURITIES</span>
-                </div>
-                <p className="text-[10px] text-slate-500 font-medium tracking-widest uppercase mt-0.5">
-                  Delhi NCR • ISO 9001:2015
-                </p>
-              </div>
+            <a href="#" className="flex items-center group">
+              <img
+                src="/assets%20/images/logo.png"
+                alt="Garuda Security"
+                className="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
+              />
             </a>
 
             {/* Clean Light Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">
               {/* Services Mega Menu Toggle */}
               <div
-                className="py-1"
-                onMouseEnter={() => setIsMegaMenuOpen(true)}
-                onMouseLeave={() => setIsMegaMenuOpen(false)}
+                className="relative py-1"
+                onMouseEnter={openMegaMenu}
+                onMouseLeave={scheduleCloseMegaMenu}
               >
                 <button
-                  onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
+                  onClick={() => (isMegaMenuOpen ? closeMegaMenuImmediately() : openMegaMenu())}
                   className={`flex items-center gap-1.5 text-sm font-semibold transition-colors font-heading py-1 ${
                     isMegaMenuOpen ? 'text-brand-red' : 'text-slate-700 hover:text-brand-red'
                   }`}
@@ -78,6 +104,10 @@ export const Header = () => {
                     className={`w-4 h-4 transition-transform ${isMegaMenuOpen ? 'rotate-180 text-brand-red' : ''}`}
                   />
                 </button>
+                {/* Hover bridge covering header bottom padding so moving cursor down into MegaMenu does not close it */}
+                {isMegaMenuOpen && (
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full w-48 h-8 z-50" />
+                )}
               </div>
 
               <a href="#products" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors">
@@ -177,10 +207,10 @@ export const Header = () => {
         {/* MegaMenu Dropdown at top-full of Header */}
         {isMegaMenuOpen && (
           <div
-            onMouseEnter={() => setIsMegaMenuOpen(true)}
-            onMouseLeave={() => setIsMegaMenuOpen(false)}
+            onMouseEnter={openMegaMenu}
+            onMouseLeave={scheduleCloseMegaMenu}
           >
-            <MegaMenu onClose={() => setIsMegaMenuOpen(false)} />
+            <MegaMenu onClose={closeMegaMenuImmediately} />
           </div>
         )}
 

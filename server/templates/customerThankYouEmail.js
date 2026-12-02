@@ -40,7 +40,7 @@ const getCustomerThankYouEmailTemplate = (data) => {
           <h4>Why 5,000+ Clients Trust GarudaSecurities:</h4>
           <ul class="features">
             <li>100% Original OEM Products (Hikvision, CP Plus, Dahua, Honeywell)</li>
-            <li>5-Year Comprehensive On-Site Warranty</li>
+            <li>1-Year Comprehensive On-Site Warranty</li>
             <li>Certified Security Engineers with Same-Day Installation</li>
             <li>24x7 Dedicated Support & AMC Backup</li>
           </ul>

@@ -5,7 +5,7 @@ export const servicesData = [
     slug: 'cctv-installation',
     category: 'Surveillance & Cameras',
     shortDescription: 'High-definition 4K & Full HD camera setups for homes, retail, and commercial properties.',
-    fullDescription: 'Professional installation of high-definition 4K & 1080p surveillance cameras with infrared night vision, motion sensors, smartphone remote live viewing, and 5-year warranty.',
+    fullDescription: 'Professional installation of high-definition 4K & 1080p surveillance cameras with infrared night vision, motion sensors, smartphone remote live viewing, and 1-year warranty.',
     icon: 'Camera',
     image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80',
     popular: true,

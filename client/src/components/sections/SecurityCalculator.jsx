@@ -150,7 +150,7 @@ export const SecurityCalculator = () => {
                 ₹{estimatedMin.toLocaleString('en-IN')} - ₹{estimatedMax.toLocaleString('en-IN')}
               </div>
               <p className="text-[11px] text-slate-500 mt-1">
-                Includes cameras, DVR/NVR, HDD, power adapters, cabling & 5-year warranty.
+                Includes cameras, DVR/NVR, HDD, power adapters, cabling & 1-year warranty.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export const SecurityCalculator = () => {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>5-Year Comprehensive On-Site Warranty</span>
+                <span>1-Year Comprehensive On-Site Warranty</span>
               </div>
             </div>
 

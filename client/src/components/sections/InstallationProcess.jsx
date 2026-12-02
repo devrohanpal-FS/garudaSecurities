@@ -48,7 +48,7 @@ export const InstallationProcess = () => {
     {
       step: '06',
       title: 'Client Training & Handover',
-      desc: 'Full hands-on training for your family or staff on playback retrieval, mobile apps, and official 5-year warranty certificate handover.',
+      desc: 'Full hands-on training for your family or staff on playback retrieval, mobile apps, and official 1-year warranty certificate handover.',
       icon: GraduationCap,
     },
   ];

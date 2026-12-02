@@ -34,13 +34,13 @@ export const FloatingCards = () => {
         </div>
       </div>
 
-      {/* Floating Card 3: 5-Year Warranty */}
+      {/* Floating Card 3: 1-Year Warranty */}
       <div className="absolute top-1/2 -right-4 sm:-right-6 -translate-y-1/2 bg-white/95 backdrop-blur-xl border border-slate-200 p-3.5 sm:p-4 rounded-2xl shadow-xl animate-float [animation-delay:4s] z-20 flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600">
           <ShieldCheck className="w-5 h-5" />
         </div>
         <div>
-          <span className="font-heading font-extrabold text-xs text-slate-900 block">5-Year Warranty</span>
+          <span className="font-heading font-extrabold text-xs text-slate-900 block">1-Year Warranty</span>
           <p className="text-[10px] text-slate-500 font-medium">On-Site Replacement Included</p>
         </div>
       </div>

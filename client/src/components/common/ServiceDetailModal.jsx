@@ -65,7 +65,7 @@ export const ServiceDetailModal = () => {
         <div className="p-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-slate-500 block font-heading">Warranty Protection</span>
-            <span className="text-xs font-semibold text-emerald-700">5-Year On-Site Included</span>
+            <span className="text-xs font-semibold text-emerald-700">1-Year On-Site Included</span>
           </div>
           <button
             onClick={() => {

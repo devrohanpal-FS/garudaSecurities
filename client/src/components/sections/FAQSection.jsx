@@ -28,7 +28,7 @@ export const FAQSection = () => {
             Frequently Asked Security Questions
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Everything you need to know about CCTV camera pricing, mobile streaming, hard drive backup, and 5-year warranty terms.
+            Everything you need to know about CCTV camera pricing, mobile streaming, hard drive backup, and 1-year warranty terms.
           </p>
 
           {/* Search Bar */}

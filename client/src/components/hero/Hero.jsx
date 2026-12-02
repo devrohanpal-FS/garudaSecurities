@@ -59,7 +59,7 @@ export const Hero = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-xl mx-auto lg:mx-0 text-xs sm:text-sm font-semibold text-slate-700">
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>5-Year Warranty</span>
+                <span>1-Year Warranty</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />

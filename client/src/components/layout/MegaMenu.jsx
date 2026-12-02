@@ -16,7 +16,6 @@ export const MegaMenu = ({ onClose }) => {
 
   return (
     <div
-      onMouseLeave={onClose}
       className="absolute top-full left-0 right-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-200/90 shadow-2xl z-50 text-slate-900 py-8 px-4 sm:px-8 transition-all animate-fade-in"
     >
       <div className="max-w-7xl mx-auto">
@@ -66,7 +65,7 @@ export const MegaMenu = ({ onClose }) => {
                 </div>
                 <div className="pt-3 mt-3 border-t border-slate-200 flex items-center justify-between text-[10px] font-semibold text-brand-red">
                   <span>View Details</span>
-                  <span className="text-emerald-600">✓ 5-Yr Warranty</span>
+                  <span className="text-emerald-600">✓ 1-Yr Warranty</span>
                 </div>
               </div>
             );
