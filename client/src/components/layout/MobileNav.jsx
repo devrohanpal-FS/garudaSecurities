@@ -10,7 +10,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden bg-white/98 backdrop-blur-xl text-slate-900 flex flex-col justify-between overflow-y-auto">
+    <div className="fixed inset-0 z-50 lg:hidden bg-white text-slate-900 flex flex-col justify-between overflow-y-auto">
       <div className="p-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
           <div className="flex items-center">

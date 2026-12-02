@@ -213,9 +213,9 @@ export const Header = () => {
             <MegaMenu onClose={closeMegaMenuImmediately} />
           </div>
         )}
-
-        <MobileNav isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
       </header>
+
+      <MobileNav isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
     </>
   );
 };
