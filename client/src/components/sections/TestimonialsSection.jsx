@@ -1,6 +1,5 @@
 import React from 'react';
 import { testimonialsData } from '../../data/testimonialsData';
-import { VideoTestimonials } from './VideoTestimonials';
 import { Star, CheckCircle, MapPin, Quote } from 'lucide-react';
 
 export const TestimonialsSection = () => {
@@ -54,7 +53,7 @@ export const TestimonialsSection = () => {
                   height="40"
                   loading="lazy"
                   decoding="async"
-                  className="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-xs"
+                  className="w-10 h-10 rounded-full object-cover object-top border border-slate-200 shadow-xs"
                 />
                 <div>
                   <h4 className="font-heading font-bold text-xs text-slate-900">{item.name}</h4>
@@ -68,9 +67,6 @@ export const TestimonialsSection = () => {
             </div>
           ))}
         </div>
-
-        {/* Video Testimonials */}
-        <VideoTestimonials />
       </div>
     </section>
   );

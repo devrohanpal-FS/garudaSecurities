@@ -7,7 +7,6 @@ import {
   Zap,
   Clock,
   Wrench,
-  Cloud,
 } from 'lucide-react';
 
 export const WhyChooseUs = () => {
@@ -46,11 +45,6 @@ export const WhyChooseUs = () => {
       icon: Wrench,
       title: 'Hassle-Free AMC & Standby Gear',
       desc: 'Annual Maintenance Contracts with guaranteed standby camera replacements so your property is never unmonitored.',
-    },
-    {
-      icon: Cloud,
-      title: 'Offsite Remote Cloud Backup',
-      desc: 'Protect against physical DVR theft. Video footage is encrypted and synced live to high-security offsite cloud servers.',
     },
   ];
 

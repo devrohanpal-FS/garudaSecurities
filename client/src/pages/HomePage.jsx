@@ -2,7 +2,6 @@ import React from 'react';
 import { SEOHead } from '../components/common/SEOHead';
 import { HOMEPAGE_SEO } from '../data/seoConfig';
 import { Hero } from '../components/hero/Hero';
-import { BrandBar } from '../components/trust/BrandBar';
 import { GuaranteeBadges } from '../components/trust/GuaranteeBadges';
 import { WhyChooseUs } from '../components/sections/WhyChooseUs';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
@@ -14,7 +13,6 @@ import { SecurityCalculator } from '../components/sections/SecurityCalculator';
 import { StatsSection } from '../components/sections/StatsSection';
 import { TestimonialsSection } from '../components/sections/TestimonialsSection';
 import { FAQSection } from '../components/sections/FAQSection';
-import { BlogSection } from '../components/sections/BlogSection';
 import { CTABanner } from '../components/sections/CTABanner';
 import { ContactSection } from '../components/sections/ContactSection';
 
@@ -28,7 +26,6 @@ export const HomePage = () => {
         includeBaseSchemas
       />
       <Hero />
-      <BrandBar />
       <GuaranteeBadges />
       <WhyChooseUs />
       <ServicesGrid />
@@ -40,7 +37,6 @@ export const HomePage = () => {
       <StatsSection />
       <TestimonialsSection />
       <FAQSection />
-      <BlogSection />
       <CTABanner />
       <ContactSection />
     </>
