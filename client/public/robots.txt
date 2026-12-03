@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.garudasecurities.com/sitemap.xml
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login
+
+Sitemap: https://garudasecurityservices.in/sitemap.xml

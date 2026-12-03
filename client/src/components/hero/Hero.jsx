@@ -20,8 +20,13 @@ export const Hero = () => {
       {/* Background Image with Light Vignette Overlay */}
       <div className="absolute inset-0 z-0 opacity-15">
         <img
-          src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=2000&q=80"
-          alt="CCTV Security Solutions"
+          src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1600&q=75"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover filter contrast-125"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent" />
@@ -46,8 +51,8 @@ export const Hero = () => {
 
             {/* Main Title */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight leading-none text-slate-900">
-              Enterprise CCTV & Security Systems For{' '}
-              <span className="text-gradient-red block mt-2">Homes & Businesses</span>
+              CCTV Installation &amp; Security Systems{' '}
+              <span className="text-gradient-red block mt-2">Across Delhi NCR</span>
             </h1>
 
             {/* Description */}
@@ -94,9 +99,9 @@ export const Hero = () => {
             {/* Client Counter Strip */}
             <div className="pt-6 border-t border-slate-200/80 flex items-center justify-center lg:justify-start gap-6 text-xs text-slate-600">
               <div className="flex -space-x-2 overflow-hidden">
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Client" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Client" />
-                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Client" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" width="32" height="32" loading="eager" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Residential CCTV client in South Delhi" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" width="32" height="32" loading="eager" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Corporate logistics client in Gurugram" />
+                <img className="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover shadow-xs" width="32" height="32" loading="eager" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Healthcare facility client in Noida" />
               </div>
               <div>
                 <p className="font-bold text-slate-900 text-sm">5,000+ Completed Projects</p>
@@ -113,7 +118,12 @@ export const Hero = () => {
                 <div className="relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden border border-slate-200">
                   <img
                     src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1000&q=80"
-                    alt="Hikvision 4K CCTV Installation"
+                    alt="4K IP CCTV surveillance camera installation by Garuda Security Services"
+                    width="1000"
+                    height="750"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover filter brightness-95 contrast-105"
                   />
                   {/* Camera Scanning Laser Beam Animation Overlay */}

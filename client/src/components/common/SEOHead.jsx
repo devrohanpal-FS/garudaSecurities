@@ -1,44 +1,84 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useCity } from '../../context/CityContext';
-import { getLocalBusinessSchema, getFAQSchema } from '../../utils/schemaGenerator';
-import { faqData } from '../../data/faqData';
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  HOMEPAGE_SEO,
+} from '../../data/seoConfig';
+import {
+  getOrganizationSchema,
+  getLocalBusinessSchema,
+  getWebSiteSchema,
+} from '../../utils/schemaGenerator';
+import { trackPageView } from '../../utils/analytics';
 
-export const SEOHead = ({ title, description }) => {
-  const { selectedCity } = useCity();
+export const SEOHead = ({
+  title,
+  description,
+  canonicalPath = '/',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+  includeBaseSchemas = false,
+}) => {
+  const pageTitle = title || HOMEPAGE_SEO.title;
+  const pageDesc = description || HOMEPAGE_SEO.description;
+  const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+  const gscVerification = import.meta.env.VITE_GSC_VERIFICATION?.trim() || '';
 
-  const defaultTitle = `GarudaSecurities | #1 CCTV Camera & Security Systems Installation in ${selectedCity.name}`;
-  const defaultDesc = `India's premier CCTV camera installation, IP surveillance, biometric attendance, fire alarms & AMC maintenance company serving ${selectedCity.name} NCR. 1-Year Warranty & Same Day Installation.`;
+  const baseSchemas = includeBaseSchemas
+    ? [getOrganizationSchema(), getWebSiteSchema(), getLocalBusinessSchema()]
+    : [];
 
-  const pageTitle = title || defaultTitle;
-  const pageDesc = description || defaultDesc;
+  const allSchemas = [...baseSchemas, ...schemas].filter(Boolean);
 
-  const localSchema = getLocalBusinessSchema();
-  const faqSchema = getFAQSchema(faqData);
+  useEffect(() => {
+    trackPageView(normalizedPath, pageTitle);
+  }, [normalizedPath, pageTitle]);
 
   return (
     <Helmet>
+      <html lang="en-IN" />
       <title>{pageTitle}</title>
       <meta name="description" content={pageDesc} />
-      <meta name="keywords" content={`CCTV Installation ${selectedCity.name}, Security Camera ${selectedCity.name}, IP Camera, Biometric Attendance, Fire Alarm, Boom Barrier, CCTV AMC`} />
-      <link rel="canonical" href="https://www.garudasecurities.com/" />
+      <meta
+        name="robots"
+        content={
+          noindex
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        }
+      />
+      <link rel="canonical" href={canonicalUrl} />
+
+      {gscVerification && (
+        <meta name="google-site-verification" content={gscVerification} />
+      )}
 
       {/* Open Graph Meta Tags */}
+      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:locale" content="en_IN" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDesc} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://www.garudasecurities.com/" />
-      <meta property="og:image" content="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80" />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={ogImage} />
 
       {/* Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={pageDesc} />
-      <meta name="twitter:image" content="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80" />
+      <meta name="twitter:image" content={ogImage} />
 
       {/* Structured Data JSON-LD Schemas */}
-      <script type="application/ld+json">{JSON.stringify(localSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      {allSchemas.map((schemaObj, idx) => (
+        <script key={`jsonld-${idx}`} type="application/ld+json">
+          {JSON.stringify(schemaObj)}
+        </script>
+      ))}
     </Helmet>
   );
 };

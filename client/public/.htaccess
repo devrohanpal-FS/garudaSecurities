@@ -1,0 +1,25 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Enforce HTTPS and non-www canonical host in production
+  RewriteCond %{HTTP_HOST} ^www\.garudasecurityservices\.in$ [NC]
+  RewriteRule ^(.*)$ https://garudasecurityservices.in/$1 [L,R=301]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^garudasecurityservices\.in$ [NC]
+  RewriteRule ^(.*)$ https://garudasecurityservices.in/$1 [L,R=301]
+
+  # Serve existing files and pre-generated route directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for dynamic client routes
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|png|jpg|jpeg|webp|avif|ico|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -49,7 +49,11 @@ export const TestimonialsSection = () => {
               <div className="pt-4 mt-4 border-t border-slate-200 flex items-center gap-3">
                 <img
                   src={item.avatar}
-                  alt={item.name}
+                  alt={`${item.name} - ${item.role}`}
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
                   className="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-xs"
                 />
                 <div>

@@ -1,18 +1,18 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { servicesData } from '../../data/servicesData';
 import { useLeadModal } from '../../context/LeadModalContext';
-import { Shield, Camera, Lock, Home, Cpu, Fingerprint, ChevronRight } from 'lucide-react';
+import { Shield, Camera, Lock, Cpu, Fingerprint, ChevronRight } from 'lucide-react';
 
 const serviceIcons = {
   'cctv-installation': Camera,
   'video-audio-door-phone': Lock,
-  'home-security-system': Home,
   'smart-home-integration': Cpu,
   'biometric-services': Fingerprint,
 };
 
 export const MegaMenu = ({ onClose }) => {
-  const { setActiveServiceModal, openInspectionWithService } = useLeadModal();
+  const { openInspectionWithService } = useLeadModal();
 
   return (
     <div
@@ -24,31 +24,39 @@ export const MegaMenu = ({ onClose }) => {
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-red font-heading">
               Core Expertise
             </span>
-            <h3 className="text-lg font-bold text-slate-900 font-heading">Our 5 Core Security & Automation Solutions</h3>
+            <h3 className="text-lg font-bold text-slate-900 font-heading">Our 4 Core Security & Automation Solutions</h3>
           </div>
-          <button
-            onClick={() => {
-              onClose();
-              openInspectionWithService('MegaMenu Custom Solution');
-            }}
-            className="hidden sm:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-lg text-xs font-bold font-heading transition-all shadow-md"
-          >
-            <span>Request Free Site Survey</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/services"
+              onClick={onClose}
+              className="hidden md:inline-flex items-center gap-1 text-xs font-bold font-heading text-slate-700 hover:text-brand-red px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"
+            >
+              <span>All Services</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              onClick={() => {
+                onClose();
+                openInspectionWithService('MegaMenu Custom Solution');
+              }}
+              className="hidden sm:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-lg text-xs font-bold font-heading transition-all shadow-md"
+            >
+              <span>Request Free Site Survey</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* 5 Core Services Clean Cards Grid - Light Theme */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* 4 Core Services Clean Cards Grid - Light Theme */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {servicesData.map((srv) => {
             const Icon = serviceIcons[srv.id] || Shield;
             return (
-              <div
+              <Link
                 key={srv.id}
-                onClick={() => {
-                  setActiveServiceModal(srv);
-                  onClose();
-                }}
+                to={`/services/${srv.slug}`}
+                onClick={onClose}
                 className="group cursor-pointer p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-red/60 hover:bg-slate-100 transition-all flex flex-col justify-between shadow-sm hover:shadow-md"
               >
                 <div className="space-y-2.5">
@@ -67,9 +75,29 @@ export const MegaMenu = ({ onClose }) => {
                   <span>View Details</span>
                   <span className="text-emerald-600">✓ 1-Yr Warranty</span>
                 </div>
-              </div>
+              </Link>
             );
           })}
+        </div>
+
+        {/* Quick Links to Specialized Services */}
+        <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3 text-xs">
+          <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Specialized:</span>
+          <Link to="/services/cctv-repair-services" onClick={onClose} className="font-semibold text-slate-700 hover:text-brand-red">
+            CCTV Repair Services
+          </Link>
+          <span className="text-slate-300">•</span>
+          <Link to="/services/cctv-amc-services" onClick={onClose} className="font-semibold text-slate-700 hover:text-brand-red">
+            CCTV AMC Contracts
+          </Link>
+          <span className="text-slate-300">•</span>
+          <Link to="/services/access-control-system" onClick={onClose} className="font-semibold text-slate-700 hover:text-brand-red">
+            Access Control Systems
+          </Link>
+          <span className="text-slate-300">•</span>
+          <Link to="/services/commercial-cctv-installation" onClick={onClose} className="font-semibold text-slate-700 hover:text-brand-red">
+            Commercial &amp; Factory CCTV
+          </Link>
         </div>
       </div>
     </div>

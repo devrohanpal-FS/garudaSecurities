@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { trackEvent } from '../../utils/analytics';
 import { PhoneCall, Calendar, ShieldCheck } from 'lucide-react';
 
 export const CTABanner = () => {
@@ -38,6 +39,7 @@ export const CTABanner = () => {
 
             <a
               href={`tel:${selectedCity.phone}`}
+              onClick={() => trackEvent('phone_call_click', { source: 'cta_banner', city: selectedCity.name })}
               className="w-full sm:w-auto bg-slate-900 hover:bg-slate-950 border border-slate-800 text-white px-7 py-4 rounded-xl text-base font-extrabold font-heading transition-all flex items-center justify-center gap-2 shadow-lg"
             >
               <PhoneCall className="w-5 h-5 text-brand-red animate-bounce" />

@@ -3,7 +3,7 @@ import { productsData } from '../../data/productsData';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { Eye } from 'lucide-react';
 
-export const FeaturedProducts = () => {
+export const FeaturedProducts = ({ hideSectionHeading = false }) => {
   const [activeCategory, setActiveCategory] = useState('All');
   const { setActiveProductModal, openInspectionWithService } = useLeadModal();
 
@@ -16,15 +16,19 @@ export const FeaturedProducts = () => {
     <section id="products" className="py-20 bg-slate-50 text-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
-            Enterprise Security Hardware Catalog
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-2">
-            Featured Security Products & Gear
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-3">
-            We exclusively supply 100% genuine products with manufacturer warranty from Hikvision, CP Plus, Dahua, Honeywell, and Godrej.
-          </p>
+          {!hideSectionHeading && (
+            <>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
+                Enterprise Security Hardware Catalog
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-2">
+                Featured Security Products &amp; Gear
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-3">
+                We exclusively supply 100% genuine products with manufacturer warranty from Hikvision, CP Plus, Dahua, Honeywell, and Godrej.
+              </p>
+            </>
+          )}
 
           {/* Category Filter */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
@@ -56,7 +60,11 @@ export const FeaturedProducts = () => {
                 <div className="relative h-56 overflow-hidden bg-slate-100">
                   <img
                     src={product.image}
-                    alt={product.name}
+                    alt={`${product.name} - ${product.brand}`}
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />

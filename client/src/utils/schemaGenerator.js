@@ -1,59 +1,132 @@
-export const getLocalBusinessSchema = () => {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SecurityService',
-    name: 'GarudaSecurities',
-    image: 'https://www.garudasecurities.com/logo.png',
-    '@id': 'https://www.garudasecurities.com/#organization',
-    url: 'https://www.garudasecurities.com',
-    telephone: '+919876543210',
-    priceRange: '₹₹ - ₹₹₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Plot 42, Security Tower, Sector 63',
-      addressLocality: 'Noida',
-      addressRegion: 'Uttar Pradesh',
-      postalCode: '201301',
-      addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 28.6279,
-      longitude: 77.3749,
-    },
-    openingHoursSpecification: {
+import { BUSINESS_INFO, SITE_URL } from '../data/seoConfig.js';
+
+export const getOrganizationSchema = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: BUSINESS_INFO.name,
+  alternateName: BUSINESS_INFO.alternateName,
+  url: SITE_URL,
+  logo: {
+    '@type': 'ImageObject',
+    url: BUSINESS_INFO.logo,
+  },
+  email: BUSINESS_INFO.email,
+  telephone: BUSINESS_INFO.telephone,
+  address: {
+    '@type': 'PostalAddress',
+    ...BUSINESS_INFO.address,
+  },
+  areaServed: BUSINESS_INFO.areasServed.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+});
+
+export const getWebSiteSchema = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: BUSINESS_INFO.name,
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+  inLanguage: 'en-IN',
+});
+
+export const getLocalBusinessSchema = (areaServedList = BUSINESS_INFO.areasServed, pageUrl = `${SITE_URL}/`) => ({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/#localbusiness`,
+  name: BUSINESS_INFO.name,
+  alternateName: BUSINESS_INFO.alternateName,
+  url: pageUrl,
+  image: BUSINESS_INFO.logo,
+  telephone: BUSINESS_INFO.telephone,
+  email: BUSINESS_INFO.email,
+  address: {
+    '@type': 'PostalAddress',
+    ...BUSINESS_INFO.address,
+  },
+  openingHoursSpecification: [
+    {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
+      opens: '10:00',
+      closes: '20:00',
     },
-    areaServed: [
-      { '@type': 'City', name: 'Delhi' },
-      { '@type': 'City', name: 'Noida' },
-      { '@type': 'City', name: 'Greater Noida' },
-      { '@type': 'City', name: 'Gurgaon' },
-      { '@type': 'City', name: 'Ghaziabad' },
-      { '@type': 'City', name: 'Faridabad' },
-    ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1240',
-    },
-  };
-};
+  ],
+  areaServed: areaServedList.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+});
 
-export const getFAQSchema = (faqItems) => {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-};
+export const getServiceSchema = ({
+  name,
+  description,
+  url,
+  serviceType,
+  areaServed = BUSINESS_INFO.areasServed,
+  image,
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  serviceType: serviceType || name,
+  url,
+  ...(image ? { image } : {}),
+  provider: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+  areaServed: areaServed.map((city) => ({
+    '@type': 'City',
+    name: city,
+  })),
+});
+
+export const getBreadcrumbSchema = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.name,
+    item: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}`,
+  })),
+});
+
+export const getArticleSchema = ({
+  title,
+  description,
+  url,
+  image,
+  datePublished,
+  authorName,
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': url,
+  },
+  ...(image ? { image: [image] } : {}),
+  datePublished,
+  dateModified: datePublished,
+  author: {
+    '@type': 'Person',
+    name: authorName,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: BUSINESS_INFO.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: BUSINESS_INFO.logo,
+    },
+  },
+});

@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { BUSINESS_INFO } from '../../data/seoConfig';
 import { X, Phone, MessageSquare, MapPin, ChevronRight } from 'lucide-react';
 
 export const MobileNav = ({ isOpen, onClose }) => {
@@ -13,15 +15,18 @@ export const MobileNav = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 lg:hidden bg-white text-slate-900 flex flex-col justify-between overflow-y-auto">
       <div className="p-6">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-          <div className="flex items-center">
+          <Link to="/" onClick={onClose} className="flex items-center">
             <img
               src="/assets%20/images/logo.png"
-              alt="Garuda Security"
+              alt="Garuda Security Services"
+              width="96"
+              height="48"
               className="h-12 w-auto object-contain"
             />
-          </div>
+          </Link>
           <button
             onClick={onClose}
+            aria-label="Close navigation menu"
             className="p-2 rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900"
           >
             <X className="w-6 h-6" />
@@ -52,62 +57,70 @@ export const MobileNav = ({ isOpen, onClose }) => {
 
         {/* Quick Nav Links */}
         <div className="space-y-3 font-heading font-semibold text-base text-slate-800">
-          <a
-            href="#services"
+          <Link
+            to="/services"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
-            <span>Services (5 Core)</span>
+            <span>All Security Services</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#why-us"
+          </Link>
+          <Link
+            to="/services/cctv-installation"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
-            <span>Why Choose Us</span>
+            <span>CCTV Installation</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#products"
+          </Link>
+          <Link
+            to="/services/cctv-repair-services"
+            onClick={onClose}
+            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
+          >
+            <span>CCTV Repair &amp; AMC</span>
+            <ChevronRight className="w-5 h-5 text-brand-red" />
+          </Link>
+          <Link
+            to="/products"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
             <span>Products Catalog</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#gallery"
+          </Link>
+          <Link
+            to="/projects"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
-            <span>Before / After Gallery</span>
+            <span>Completed Projects</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#calculator"
+          </Link>
+          <Link
+            to="/#calculator"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
             <span>Security Cost Calculator</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#faq"
+          </Link>
+          <Link
+            to="/blog"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
-            <span>FAQs & Warranty</span>
+            <span>Buying Guides &amp; Blog</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
-          <a
-            href="#contact"
+          </Link>
+          <Link
+            to="/contact"
             onClick={onClose}
             className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
           >
-            <span>Contact & Map</span>
+            <span>Contact &amp; Map</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -130,7 +143,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
             <span>Call Now</span>
           </a>
           <a
-            href="https://wa.me/919876543210?text=Hi%20GarudaSecurities,%20I%20need%20CCTV%20Installation%20quote"
+            href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=Hi%20GarudaSecurities,%20I%20need%20CCTV%20Installation%20quote`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm shadow-xs"

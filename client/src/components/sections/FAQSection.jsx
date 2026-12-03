@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { faqData } from '../../data/faqData';
+import { BUSINESS_INFO } from '../../data/seoConfig';
 import { ChevronDown, Search, HelpCircle } from 'lucide-react';
 
 export const FAQSection = () => {
@@ -65,7 +66,7 @@ export const FAQSection = () => {
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-10 text-slate-500 text-sm">
-              No matching questions found for "{searchQuery}". Call our experts at +91 98765 43210 for immediate help!
+              No matching questions found for "{searchQuery}". Call our experts at {BUSINESS_INFO.telephone} for immediate help!
             </div>
           ) : (
             filteredFaqs.map((faq, idx) => {

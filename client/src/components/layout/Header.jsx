@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useScroll } from '../../hooks/useScroll';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { BUSINESS_INFO } from '../../data/seoConfig';
 import { MegaMenu } from './MegaMenu';
 import { MobileNav } from './MobileNav';
 import {
@@ -77,13 +79,15 @@ export const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <a href="#" className="flex items-center group">
+            <Link to="/" className="flex items-center group" aria-label="Garuda Security Services Home">
               <img
                 src="/assets%20/images/logo.png"
-                alt="Garuda Security"
+                alt="Garuda Security Services"
+                width="112"
+                height="56"
                 className="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
               />
-            </a>
+            </Link>
 
             {/* Clean Light Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">
@@ -99,7 +103,7 @@ export const Header = () => {
                     isMegaMenuOpen ? 'text-brand-red' : 'text-slate-700 hover:text-brand-red'
                   }`}
                 >
-                  <span>Services (5)</span>
+                  <span>Services (4)</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform ${isMegaMenuOpen ? 'rotate-180 text-brand-red' : ''}`}
                   />
@@ -110,16 +114,16 @@ export const Header = () => {
                 )}
               </div>
 
-              <a href="#products" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors">
+              <Link to="/products" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors">
                 Products
-              </a>
-              <a href="#calculator" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors flex items-center gap-1">
+              </Link>
+              <Link to="/#calculator" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors flex items-center gap-1">
                 <span>Calculator</span>
                 <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
-              </a>
-              <a href="#contact" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors">
+              </Link>
+              <Link to="/contact" className="text-sm font-semibold text-slate-700 hover:text-brand-red font-heading transition-colors">
                 Contact
-              </a>
+              </Link>
 
               {/* City Location Selector */}
               <div className="relative">
@@ -175,7 +179,7 @@ export const Header = () => {
 
               {/* WhatsApp Link */}
               <a
-                href={`https://wa.me/919876543210?text=Hi%20GarudaSecurities,%20I%20need%20a%20CCTV%20Installation%20quote%20for%20${selectedCity.name}`}
+                href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=Hi%20GarudaSecurities,%20I%20need%20a%20CCTV%20Installation%20quote%20for%20${selectedCity.name}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden md:flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
@@ -196,6 +200,7 @@ export const Header = () => {
               {/* Mobile Nav Toggle */}
               <button
                 onClick={() => setIsMobileNavOpen(true)}
+                aria-label="Open navigation menu"
                 className="lg:hidden p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900"
               >
                 <Menu className="w-6 h-6" />

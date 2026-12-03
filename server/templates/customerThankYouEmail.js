@@ -47,11 +47,12 @@ const getCustomerThankYouEmailTemplate = (data) => {
         </div>
 
         <p class="text">Need immediate assistance or emergency installation?</p>
-        <a href="tel:+919876543210" class="cta-btn">📞 Call Senior Consultant (+91 98765 43210)</a>
+        <a href="tel:+918766269731" class="cta-btn">📞 Call Senior Consultant (+91 87662 69731)</a>
       </div>
       <div class="footer">
         © 2026 GarudaSecurities India. All Rights Reserved.<br/>
-        Delhi • Noida • Greater Noida • Ghaziabad • Gurgaon • Faridabad
+        E-70, DCM Colony, Nathupura, Delhi - 110084 • <a href="mailto:info@garudasecurityservices.in">info@garudasecurityservices.in</a><br/>
+        Mon - Sun: 10:00 AM - 8:00 PM • Delhi • Noida • Greater Noida • Ghaziabad • Gurgaon • Faridabad
       </div>
     </div>
   </body>

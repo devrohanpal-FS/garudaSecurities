@@ -30,7 +30,11 @@ export const BeforeAfterSlider = () => {
             <div className="absolute inset-0 w-full h-full">
               <img
                 src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80"
-                alt="GarudaSecurities Clean Server Cabling"
+                alt="Garuda Security Services clean labeled conduit CCTV server cabling"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-4 right-4 bg-emerald-600/95 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-extrabold text-white flex items-center gap-2 shadow-lg font-heading">
@@ -46,7 +50,11 @@ export const BeforeAfterSlider = () => {
             >
               <img
                 src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
-                alt="Messy Local CCTV Wiring"
+                alt="Unorganized loose CCTV cabling before conduit installation"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover filter contrast-125 brightness-90 max-w-none"
                 style={{ width: '100%' }}
               />

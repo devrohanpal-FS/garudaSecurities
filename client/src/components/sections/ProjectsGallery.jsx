@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { galleryData } from '../../data/galleryData';
 import { useLeadModal } from '../../context/LeadModalContext';
-import { Eye, MapPin, Camera } from 'lucide-react';
+import { Eye, MapPin, Camera, ChevronRight } from 'lucide-react';
 
-export const ProjectsGallery = () => {
+export const ProjectsGallery = ({ hideSectionHeading = false }) => {
   const [activeCategory, setActiveCategory] = useState('All');
   const { setLightboxImage, openInspectionWithService } = useLeadModal();
 
@@ -16,15 +17,19 @@ export const ProjectsGallery = () => {
     <section id="gallery" className="py-20 bg-white text-slate-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
-            Proven Portfolio
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-2">
-            Recent Completed Security Projects
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-3">
-            Explore our real-world CCTV camera installations across luxury homes, corporate headquarters, hospitals, and manufacturing units in Delhi NCR.
-          </p>
+          {!hideSectionHeading && (
+            <>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
+                Proven Portfolio
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-2">
+                Recent Completed Security Projects
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-3">
+                Explore our real-world CCTV camera installations across luxury homes, corporate headquarters, hospitals, and manufacturing units in Delhi NCR.
+              </p>
+            </>
+          )}
 
           {/* Category Filter */}
           <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
@@ -58,7 +63,11 @@ export const ProjectsGallery = () => {
                 >
                   <img
                     src={item.afterImage}
-                    alt={item.title}
+                    alt={`${item.title} in ${item.location}`}
+                    width="800"
+                    height="533"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
@@ -104,6 +113,25 @@ export const ProjectsGallery = () => {
             </div>
           ))}
         </div>
+
+        {!hideSectionHeading && (
+          <div className="text-center mt-10 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 text-xs font-bold font-heading text-slate-800 hover:text-brand-red bg-slate-100 border border-slate-200 px-5 py-2.5 rounded-xl transition-all"
+            >
+              <span>View Completed Projects Portfolio</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/services/commercial-cctv-installation"
+              className="inline-flex items-center gap-1.5 text-xs font-bold font-heading text-brand-red hover:underline px-4 py-2.5"
+            >
+              <span>Commercial &amp; Industrial CCTV Solutions</span>
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

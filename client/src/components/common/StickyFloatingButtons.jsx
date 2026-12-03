@@ -1,6 +1,8 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { BUSINESS_INFO } from '../../data/seoConfig';
+import { trackEvent } from '../../utils/analytics';
 import { Phone, MessageSquare, Calendar } from 'lucide-react';
 
 export const StickyFloatingButtons = () => {
@@ -13,9 +15,11 @@ export const StickyFloatingButtons = () => {
       <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
         {/* WhatsApp Floating Button */}
         <a
-          href={`https://wa.me/919876543210?text=Hi%20GarudaSecurities,%20I%20need%20a%20CCTV%20Installation%20quote%20for%20${selectedCity.name}`}
+          href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=Hi%20GarudaSecurities,%20I%20need%20a%20CCTV%20Installation%20quote%20for%20${selectedCity.name}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackEvent('whatsapp_click', { source: 'floating_button', city: selectedCity.name })}
+          aria-label="Chat on WhatsApp"
           className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all border-2 border-white/20 group"
           title="Chat on WhatsApp"
         >
@@ -28,6 +32,8 @@ export const StickyFloatingButtons = () => {
         {/* Direct Call Floating Button */}
         <a
           href={`tel:${selectedCity.phone}`}
+          onClick={() => trackEvent('phone_call_click', { source: 'floating_button', city: selectedCity.name })}
+          aria-label="Call Senior Security Engineer"
           className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-brand-red hover:bg-brand-redHover text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all border-2 border-white/20 group animate-pulse"
           title="Call Senior Security Engineer"
         >

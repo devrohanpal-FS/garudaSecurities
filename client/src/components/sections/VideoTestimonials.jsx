@@ -19,7 +19,7 @@ export const VideoTestimonials = () => {
             onClick={() => setActiveVideo(vid)}
             className="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-video cursor-pointer shadow-md hover:border-brand-red transition-all"
           >
-            <img src={vid.thumbnail} alt={vid.clientName} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src={vid.thumbnail} alt={`${vid.clientName} CCTV installation review thumbnail`} width="600" height="338" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 
             <div className="absolute inset-0 flex items-center justify-center">

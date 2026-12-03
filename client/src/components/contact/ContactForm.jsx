@@ -4,6 +4,7 @@ import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { submitLead } from '../../services/api';
 import { servicesData } from '../../data/servicesData';
+import { trackEvent } from '../../utils/analytics';
 import { CheckCircle, Send, Loader2, Lock } from 'lucide-react';
 
 export const ContactForm = ({ prefilledServiceDefault = '' }) => {
@@ -31,6 +32,11 @@ export const ContactForm = ({ prefilledServiceDefault = '' }) => {
     try {
       const res = await submitLead(data);
       if (res.success) {
+        trackEvent('generate_lead', {
+          city: data.city,
+          service: data.service,
+          property_type: data.propertyType,
+        });
         setIsSubmittedSuccess(true);
         showToast('Site Visit Request Submitted! Our engineer will call you in 15 minutes.');
         reset();

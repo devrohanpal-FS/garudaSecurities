@@ -39,7 +39,7 @@ const createLead = async (req, res) => {
     // Send Admin Email Alert
     const adminMailOptions = {
       from: `"GarudaSecurities Lead Bot" <${process.env.SMTP_USER || 'no-reply@garudasecurities.com'}>`,
-      to: process.env.ADMIN_EMAIL || 'info@garudasecurities.com',
+      to: process.env.ADMIN_EMAIL || 'info@garudasecurityservices.in',
       subject: `🚨 NEW LEAD: ${name} - ${service} (${city})`,
       html: getAdminLeadEmailTemplate(leadData),
     };

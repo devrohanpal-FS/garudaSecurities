@@ -174,7 +174,11 @@ export const IndustriesServed = () => {
             <div className="relative rounded-2xl overflow-hidden aspect-video shadow-lg border border-slate-200">
               <img
                 src={current.image}
-                alt={current.name}
+                alt={`${current.name} security camera and access control solution`}
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

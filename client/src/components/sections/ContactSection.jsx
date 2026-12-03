@@ -1,9 +1,10 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
+import { BUSINESS_INFO } from '../../data/seoConfig';
 import { ContactForm } from '../contact/ContactForm';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
-export const ContactSection = () => {
+export const ContactSection = ({ hideSectionHeading = false }) => {
   const { selectedCity } = useCity();
 
   return (
@@ -12,17 +13,19 @@ export const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Office Info & Map - Light Theme */}
           <div className="lg:col-span-5 space-y-6">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
-                Contact & Support
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-1">
-                Get In Touch With Our Security Architects
-              </h2>
-              <p className="text-slate-600 text-sm mt-2">
-                Have questions or need emergency CCTV repairs? Our doorstep engineers cover all areas across Delhi, Noida, Gurgaon, Ghaziabad & Faridabad.
-              </p>
-            </div>
+            {!hideSectionHeading && (
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
+                  Contact & Support
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 mt-1">
+                  Get In Touch With Our Security Architects
+                </h2>
+                <p className="text-slate-600 text-sm mt-2">
+                  Have questions or need emergency CCTV repairs? Our doorstep engineers cover all areas across Delhi, Noida, Gurgaon, Ghaziabad &amp; Faridabad.
+                </p>
+              </div>
+            )}
 
             {/* Direct Info Cards */}
             <div className="space-y-4 text-sm">
@@ -33,7 +36,7 @@ export const ContactSection = () => {
                 <div>
                   <h4 className="font-heading font-bold text-slate-900 text-xs">Headquarters Address</h4>
                   <p className="text-slate-700 text-xs mt-0.5">
-                    Plot 42, Corporate Security Hub, Sector 63, Noida, UP 201301
+                    {BUSINESS_INFO.fullAddress}
                   </p>
                   <span className="text-[10px] text-brand-red font-semibold block mt-1">
                     Serving: {selectedCity.name} ({selectedCity.hubs.slice(0, 3).join(', ')})
@@ -46,11 +49,18 @@ export const ContactSection = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Direct Phone Hotline</h4>
-                  <a href={`tel:${selectedCity.phone}`} className="text-slate-900 font-extrabold text-sm hover:text-brand-red">
+                  <h4 className="font-heading font-bold text-slate-900 text-xs">Direct Phone &amp; WhatsApp</h4>
+                  <a href={`tel:${selectedCity.phone}`} className="text-slate-900 font-extrabold text-sm hover:text-brand-red block">
                     {selectedCity.phone}
                   </a>
-                  <p className="text-slate-500 text-[11px]">Instant Dispatch Senior Engineer</p>
+                  <a
+                    href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-700 font-semibold text-[11px] hover:underline inline-block mt-0.5"
+                  >
+                    WhatsApp: {BUSINESS_INFO.whatsappDisplay}
+                  </a>
                 </div>
               </div>
 
@@ -60,8 +70,8 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-heading font-bold text-slate-900 text-xs">Email Desk</h4>
-                  <a href="mailto:info@garudasecurities.com" className="text-slate-700 text-xs hover:text-brand-red">
-                    info@garudasecurities.com
+                  <a href={`mailto:${BUSINESS_INFO.email}`} className="text-slate-700 text-xs hover:text-brand-red">
+                    {BUSINESS_INFO.email}
                   </a>
                   <p className="text-slate-500 text-[11px]">Quotes & AMC Enquiries</p>
                 </div>
@@ -72,8 +82,8 @@ export const ContactSection = () => {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Working Hours & Breakdown</h4>
-                  <p className="text-slate-700 text-xs">Mon - Sun: 8:00 AM to 9:00 PM</p>
+                  <h4 className="font-heading font-bold text-slate-900 text-xs">Working Hours &amp; Breakdown</h4>
+                  <p className="text-slate-700 text-xs">{BUSINESS_INFO.workingHoursDisplay}</p>
                   <p className="text-emerald-600 text-[11px] font-bold">24x7 Emergency AMC Line Active</p>
                 </div>
               </div>
@@ -83,7 +93,7 @@ export const ContactSection = () => {
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white aspect-video shadow-md">
               <iframe
                 title="GarudaSecurities Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14008.114777592398!2d77.374929!3d28.627931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5456ef36d9f%3A0x3b719460a8f90248!2sSector%2063%2C%20Noida%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                src="https://maps.google.com/maps?q=E-70%2C+DCM+Colony%2C+Nathupura%2C+Delhi+110084&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full border-0"
                 loading="lazy"
               />
