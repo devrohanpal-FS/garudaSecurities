@@ -59,7 +59,7 @@ export const ServicesGrid = () => {
                 {/* Service Card Body */}
                 <div className="p-6 space-y-4">
                   <h3 className="text-xl font-bold font-heading text-slate-900 group-hover:text-brand-red transition-colors">
-                    <Link to={`/services/${service.slug}`} className="hover:underline">
+                    <Link to={service.path} className="hover:underline">
                       {service.title}
                     </Link>
                   </h3>
@@ -82,7 +82,7 @@ export const ServicesGrid = () => {
               {/* Action Footer */}
               <div className="p-6 pt-0 flex items-center gap-2">
                 <Link
-                  to={`/services/${service.slug}`}
+                  to={service.path}
                   className="flex-1 text-center bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 py-2.5 rounded-xl text-xs font-bold font-heading transition-all shadow-xs"
                 >
                   Learn More
@@ -118,7 +118,7 @@ export const ServicesGrid = () => {
               </p>
             </div>
             <Link
-              to="/services"
+              to="/services/"
               className="text-xs font-bold font-heading text-brand-red hover:underline inline-flex items-center gap-1"
             >
               <span>Browse All Services</span>
@@ -127,17 +127,29 @@ export const ServicesGrid = () => {
           </div>
 
           <div className="flex flex-wrap gap-2.5">
-            <Link to="/services/cctv-repair-services" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
-              CCTV Repair Services Delhi
+            <Link to="/cctv-repair-maintenance/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              CCTV Repair &amp; Maintenance
             </Link>
-            <Link to="/services/cctv-amc-services" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+            <Link to="/cctv-amc/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
               CCTV AMC Contracts
             </Link>
-            <Link to="/services/access-control-system" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
-              Access Control Installation
+            <Link to="/access-control-systems/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Access Control Systems
             </Link>
-            <Link to="/services/commercial-cctv-installation" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
-              Commercial &amp; Factory CCTV
+            <Link to="/commercial-cctv-solutions/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Commercial &amp; Office CCTV
+            </Link>
+            <Link to="/warehouse-cctv-installation/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Warehouse CCTV
+            </Link>
+            <Link to="/industrial-cctv-solutions/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Industrial Surveillance
+            </Link>
+            <Link to="/housing-society-cctv-solutions/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Housing Society CCTV
+            </Link>
+            <Link to="/networking-security-infrastructure/" className="bg-white border border-slate-200 hover:border-brand-red text-slate-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all">
+              Networking &amp; Fiber Infra
             </Link>
           </div>
 

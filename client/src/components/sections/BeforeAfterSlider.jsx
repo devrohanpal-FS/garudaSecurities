@@ -81,6 +81,7 @@ export const BeforeAfterSlider = () => {
               max="100"
               value={sliderPosition}
               onChange={handleSliderChange}
+              aria-label="Compare unorganized loose CCTV wiring with clean conduit installation"
               className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
             />
           </div>

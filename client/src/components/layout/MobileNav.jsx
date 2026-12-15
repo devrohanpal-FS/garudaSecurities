@@ -1,15 +1,22 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
 import { BUSINESS_INFO } from '../../data/seoConfig';
+import { trackEvent } from '../../utils/analytics';
+import { buildWhatsAppHref, getContextualWhatsAppMessage } from '../common/StickyFloatingButtons';
 import { X, Phone, MessageSquare, MapPin, ChevronRight } from 'lucide-react';
 
 export const MobileNav = ({ isOpen, onClose }) => {
+  const { pathname } = useLocation();
   const { selectedCity, setSelectedCity, citiesData } = useCity();
   const { openInspectionWithService } = useLeadModal();
 
   if (!isOpen) return null;
+
+  const whatsappHref = buildWhatsAppHref(
+    getContextualWhatsAppMessage(pathname, selectedCity.name)
+  );
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden bg-white text-slate-900 flex flex-col justify-between overflow-y-auto">
@@ -17,7 +24,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
         <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
           <Link to="/" onClick={onClose} className="flex items-center">
             <img
-              src="/assets%20/images/logo.png"
+              src="/images/logo.png"
               alt="Garuda Security Services"
               width="96"
               height="48"
@@ -25,6 +32,7 @@ export const MobileNav = ({ isOpen, onClose }) => {
             />
           </Link>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
             className="p-2 rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900"
@@ -35,11 +43,12 @@ export const MobileNav = ({ isOpen, onClose }) => {
 
         {/* Location Selector */}
         <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
-          <label className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-2">
+          <label htmlFor="mobile-city-select" className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-2">
             <MapPin className="w-4 h-4 text-brand-red" />
             Select Service Location
           </label>
           <select
+            id="mobile-city-select"
             value={selectedCity.id}
             onChange={(e) => {
               const city = citiesData.find((c) => c.id === e.target.value);
@@ -56,78 +65,60 @@ export const MobileNav = ({ isOpen, onClose }) => {
         </div>
 
         {/* Quick Nav Links */}
-        <div className="space-y-3 font-heading font-semibold text-base text-slate-800">
-          <Link
-            to="/services"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+        <nav aria-label="Mobile navigation" className="space-y-2 font-heading font-semibold text-base text-slate-800">
+          <Link to="/services/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>All Security Services</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/services/cctv-installation"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+          <Link to="/cctv-installation/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>CCTV Installation</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/services/cctv-repair-services"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
-            <span>CCTV Repair &amp; AMC</span>
+          <Link to="/cctv-repair-maintenance/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
+            <span>CCTV Repair &amp; Maintenance</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/products"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+          <Link to="/cctv-amc/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
+            <span>CCTV AMC Services</span>
+            <ChevronRight className="w-5 h-5 text-brand-red" />
+          </Link>
+          <Link to="/audio-video-door-phones/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
+            <span>Audio &amp; Video Door Phones</span>
+            <ChevronRight className="w-5 h-5 text-brand-red" />
+          </Link>
+          <Link to="/access-control-systems/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
+            <span>Access Control &amp; Biometrics</span>
+            <ChevronRight className="w-5 h-5 text-brand-red" />
+          </Link>
+          <Link to="/products/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>Products Catalog</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/projects"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+          <Link to="/projects/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>Completed Projects</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/#calculator"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
-            <span>Security Cost Calculator</span>
+          <Link to="/about/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
+            <span>About Garuda Security</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/blog"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+          <Link to="/blog/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>Buying Guides &amp; Blog</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-          <Link
-            to="/contact"
-            onClick={onClose}
-            className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all"
-          >
+          <Link to="/contact/" onClick={onClose} className="flex items-center justify-between p-3 rounded-lg hover:bg-slate-100 transition-all">
             <span>Contact &amp; Map</span>
             <ChevronRight className="w-5 h-5 text-brand-red" />
           </Link>
-        </div>
+        </nav>
       </div>
 
       <div className="p-6 border-t border-slate-200 space-y-3 bg-slate-50">
         <button
+          type="button"
           onClick={() => {
             onClose();
+            trackEvent('cta_click', { source: 'mobile_nav_book_visit' });
             openInspectionWithService('Mobile Nav Quote');
           }}
           className="w-full bg-brand-red hover:bg-brand-redHover text-white py-3.5 rounded-xl font-bold font-heading text-center shadow-md shadow-brand-red/20 transition-all"
@@ -136,16 +127,18 @@ export const MobileNav = ({ isOpen, onClose }) => {
         </button>
         <div className="grid grid-cols-2 gap-3 pt-1">
           <a
-            href={`tel:${selectedCity.phone}`}
+            href={`tel:${BUSINESS_INFO.telephoneRaw}`}
+            onClick={() => trackEvent('phone_call_click', { source: 'mobile_nav' })}
             className="flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-800 py-3 rounded-xl font-semibold text-sm shadow-xs"
           >
             <Phone className="w-4 h-4 text-brand-red" />
             <span>Call Now</span>
           </a>
           <a
-            href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=Hi%20GarudaSecurities,%20I%20need%20CCTV%20Installation%20quote`}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { source: 'mobile_nav' })}
             className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm shadow-xs"
           >
             <MessageSquare className="w-4 h-4" />

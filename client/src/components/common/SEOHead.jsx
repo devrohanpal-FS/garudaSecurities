@@ -13,6 +13,12 @@ import {
 } from '../../utils/schemaGenerator';
 import { trackPageView } from '../../utils/analytics';
 
+export const normalizeCanonicalPath = (canonicalPath = '/') => {
+  if (!canonicalPath || canonicalPath === '/') return '/';
+  const cleaned = canonicalPath.replace(/^\/+|\/+$/g, '');
+  return cleaned ? `/${cleaned}/` : '/';
+};
+
 export const SEOHead = ({
   title,
   description,
@@ -25,7 +31,7 @@ export const SEOHead = ({
 }) => {
   const pageTitle = title || HOMEPAGE_SEO.title;
   const pageDesc = description || HOMEPAGE_SEO.description;
-  const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
+  const normalizedPath = normalizeCanonicalPath(canonicalPath);
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
   const gscVerification = import.meta.env.VITE_GSC_VERIFICATION?.trim() || '';
 
@@ -52,7 +58,7 @@ export const SEOHead = ({
             : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
         }
       />
-      <link rel="canonical" href={canonicalUrl} />
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
       {gscVerification && (
         <meta name="google-site-verification" content={gscVerification} />

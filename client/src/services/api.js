@@ -1,23 +1,38 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: import.meta.env.VITE_API_URL?.trim() || '/api',
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 15000,
 });
 
 export const submitLead = async (formData) => {
   try {
     const response = await API.post('/leads', formData);
-    return response.data;
+    const data = response?.data;
+
+    if (!data || data.success !== true) {
+      return {
+        success: false,
+        message:
+          data?.message ||
+          'Enquiry could not be confirmed by the server. Please call or WhatsApp +91 87662 69731.',
+      };
+    }
+
+    return data;
   } catch (error) {
-    console.warn('[API Fallback]: Backend offline or unreachable. Simulating lead submission success.');
+    const serverMessage = error?.response?.data?.message;
+    const status = error?.response?.status;
     return {
-      success: true,
-      message: 'Thank you! Your site visit request has been received. Our senior engineer will contact you within 15 minutes.',
-      leadId: 'demo-lead-' + Date.now(),
+      success: false,
+      status,
+      code: error?.response?.data?.code || 'REQUEST_FAILED',
+      message:
+        serverMessage ||
+        'Unable to reach the enquiry server right now. Please call or WhatsApp +91 87662 69731 directly.',
     };
   }
 };

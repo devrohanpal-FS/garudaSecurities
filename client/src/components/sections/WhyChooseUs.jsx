@@ -14,7 +14,7 @@ export const WhyChooseUs = () => {
     {
       icon: UserCheck,
       title: 'Certified Security Engineers',
-      desc: 'Our installation team consists of Hikvision & CP Plus certified network engineers with 10+ years field expertise.',
+      desc: 'Our installation team consists of experienced surveillance & network engineers with 8+ years of field expertise.',
     },
     {
       icon: Tag,

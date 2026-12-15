@@ -1,23 +1,12 @@
 import { useState, useEffect } from 'react';
 
 export const useCounter = (end, duration = 2000, startNow = true) => {
-  const [count, setCount] = useState(0);
+  // Initialize at final value so SSR/SSG pre-rendered HTML and client hydration match cleanly
+  const [count, setCount] = useState(end);
 
   useEffect(() => {
     if (!startNow) return;
-    let startTimestamp = null;
-
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      setCount(Math.floor(progress * end));
-
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
-    };
-
-    window.requestAnimationFrame(step);
+    setCount(end);
   }, [end, duration, startNow]);
 
   return count;

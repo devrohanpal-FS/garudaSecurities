@@ -9,7 +9,7 @@ import { Calendar, Clock, ArrowRight } from 'lucide-react';
 export const BlogIndexPage = () => {
   const breadcrumbs = getBreadcrumbSchema([
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'Blog', url: `${SITE_URL}/blog` },
+    { name: 'Blog', url: `${SITE_URL}/blog/` },
   ]);
 
   return (
@@ -17,7 +17,7 @@ export const BlogIndexPage = () => {
       <SEOHead
         title={STATIC_PAGES_SEO.blogIndex.title}
         description={STATIC_PAGES_SEO.blogIndex.description}
-        canonicalPath="/blog"
+        canonicalPath={STATIC_PAGES_SEO.blogIndex.path}
         schemas={[breadcrumbs]}
       />
 
@@ -30,13 +30,13 @@ export const BlogIndexPage = () => {
 
         <header className="max-w-3xl space-y-3">
           <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
-            Knowledge Center & Buying Guides
+            Knowledge Center &amp; Buying Guides
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900">
-            CCTV, Biometrics & Security Guides
+            CCTV, Biometrics &amp; Security Guides
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Practical technical guides on camera resolution, surveillance storage, touchless access control, and commercial fire safety compliance.
+            Practical technical guides on camera resolution, surveillance storage, touchless access control, and commercial safety compliance.
           </p>
         </header>
 
@@ -73,7 +73,7 @@ export const BlogIndexPage = () => {
                     </span>
                   </div>
                   <h2 className="text-lg font-bold font-heading text-slate-900">
-                    <Link to={`/blog/${blog.slug}`} className="hover:text-brand-red transition-colors">
+                    <Link to={`/blog/${blog.slug}/`} className="hover:text-brand-red transition-colors">
                       {blog.title}
                     </Link>
                   </h2>
@@ -82,7 +82,7 @@ export const BlogIndexPage = () => {
               </div>
               <div className="p-6 pt-0">
                 <Link
-                  to={`/blog/${blog.slug}`}
+                  to={`/blog/${blog.slug}/`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold font-heading text-brand-red hover:underline"
                 >
                   <span>Read Full Article</span>

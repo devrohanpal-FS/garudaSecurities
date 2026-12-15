@@ -1,4 +1,5 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const router = express.Router();
 
 const { createLead, getLeads, updateLeadStatus, deleteLead } = require('../controllers/leadController');
@@ -13,19 +14,32 @@ const {
 } = require('../controllers/cmsController');
 const { login, getMe } = require('../controllers/authController');
 const { protect } = require('../middleware/authMiddleware');
+const { isSmtpConfigured } = require('../config/nodemailer');
+
+const leadSubmissionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many enquiry attempts from your connection. Please wait a few minutes or call +91 87662 69731.',
+  },
+});
 
 // Health Check
 router.get('/health', (req, res) => {
   res.json({
     status: 'OK',
-    service: 'GarudaSecurities Security API Engine',
+    service: 'Garuda Security Services API Engine',
+    emailConfigured: isSmtpConfigured(),
     timestamp: new Date(),
     environment: process.env.NODE_ENV || 'development',
   });
 });
 
 // Lead Routes
-router.post('/leads', createLead);
+router.post('/leads', leadSubmissionLimiter, createLead);
 router.get('/leads', protect, getLeads);
 router.put('/leads/:id', protect, updateLeadStatus);
 router.delete('/leads/:id', protect, deleteLead);

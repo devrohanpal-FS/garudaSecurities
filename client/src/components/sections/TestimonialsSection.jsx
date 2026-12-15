@@ -56,7 +56,7 @@ export const TestimonialsSection = () => {
                   className="w-10 h-10 rounded-full object-cover object-top border border-slate-200 shadow-xs"
                 />
                 <div>
-                  <h4 className="font-heading font-bold text-xs text-slate-900">{item.name}</h4>
+                  <h3 className="font-heading font-bold text-xs text-slate-900">{item.name}</h3>
                   <p className="text-[10px] text-slate-500 line-clamp-1">{item.role}</p>
                   <span className="text-[10px] text-brand-red font-medium flex items-center gap-1 mt-0.5">
                     <MapPin className="w-3 h-3" />

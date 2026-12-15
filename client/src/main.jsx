@@ -8,7 +8,8 @@ import { initAnalytics } from './utils/analytics';
 
 initAnalytics();
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const rootEl = document.getElementById('root');
+const appTree = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
@@ -17,3 +18,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </HelmetProvider>
   </React.StrictMode>
 );
+
+if (rootEl && rootEl.hasChildNodes()) {
+  ReactDOM.hydrateRoot(rootEl, appTree);
+} else if (rootEl) {
+  ReactDOM.createRoot(rootEl).render(appTree);
+}
