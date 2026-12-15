@@ -2,29 +2,28 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SEOHead } from '../components/common/SEOHead';
 import { blogsData } from '../data/blogsData';
-import { SEO_SERVICES, SITE_URL } from '../data/seoConfig';
+import { SEO_SERVICES, SITE_URL, BUSINESS_INFO } from '../data/seoConfig';
 import { getArticleSchema, getBreadcrumbSchema } from '../utils/schemaGenerator';
 import { useLeadModal } from '../context/LeadModalContext';
 import { trackEvent } from '../utils/analytics';
 import { Calendar, Clock, User, ChevronRight, PhoneCall } from 'lucide-react';
-import { useCity } from '../context/CityContext';
 import { NotFoundPage } from './CatalogProjectsPages';
 
-export const BlogDetailPage = () => {
-  const { slug } = useParams();
+export const BlogDetailPage = ({ blogSlug }) => {
+  const params = useParams();
+  const slug = blogSlug || params.slug;
   const { openInspectionWithService } = useLeadModal();
-  const { selectedCity } = useCity();
 
   const blog = blogsData.find((b) => b.slug === slug);
   if (!blog) {
     return <NotFoundPage />;
   }
 
-  const canonicalPath = `/blog/${blog.slug}`;
+  const canonicalPath = `/blog/${blog.slug}/`;
   const pageUrl = `${SITE_URL}${canonicalPath}`;
   const breadcrumbs = getBreadcrumbSchema([
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'Blog', url: `${SITE_URL}/blog` },
+    { name: 'Blog', url: `${SITE_URL}/blog/` },
     { name: blog.title, url: pageUrl },
   ]);
 
@@ -46,7 +45,7 @@ export const BlogDetailPage = () => {
   return (
     <article className="pt-28 pb-20 bg-slate-50 text-slate-900 min-h-screen">
       <SEOHead
-        title={`${blog.title} | Garuda Security Services`}
+        title={blog.seoTitle || `${blog.title} | Garuda Security`}
         description={blog.excerpt}
         canonicalPath={canonicalPath}
         ogImage={blog.image}
@@ -58,7 +57,7 @@ export const BlogDetailPage = () => {
         <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
           <Link to="/" className="hover:text-brand-red">Home</Link>
           <span>/</span>
-          <Link to="/blog" className="hover:text-brand-red">Blog</Link>
+          <Link to="/blog/" className="hover:text-brand-red">Blog</Link>
           <span>/</span>
           <span className="text-slate-900 font-semibold line-clamp-1">{blog.title}</span>
         </nav>
@@ -93,7 +92,7 @@ export const BlogDetailPage = () => {
             width="1000"
             height="600"
             loading="eager"
-            fetchPriority="high"
+            fetchpriority="high"
             decoding="async"
             className="w-full h-72 sm:h-96 object-cover"
           />
@@ -122,7 +121,7 @@ export const BlogDetailPage = () => {
             Explore Related Security Services
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {SEO_SERVICES.slice(0, 4).map((srv) => (
+            {SEO_SERVICES.slice(0, 6).map((srv) => (
               <Link
                 key={srv.id}
                 to={srv.path}
@@ -135,21 +134,22 @@ export const BlogDetailPage = () => {
           </div>
           <div className="pt-2 flex flex-wrap gap-3">
             <button
+              type="button"
               onClick={() => {
-                trackEvent('cta_site_survey_click', { source: `blog_${blog.slug}` });
-                openInspectionWithService(`Blog Consultation: ${blog.title}`);
+                trackEvent('cta_click', { source: `blog_${blog.slug}` });
+                openInspectionWithService('CCTV Camera Installation');
               }}
               className="bg-brand-red hover:bg-brand-redHover text-white px-5 py-2.5 rounded-xl font-bold font-heading text-xs shadow-md transition-all"
             >
               Request Free Site Survey
             </button>
             <a
-              href={`tel:${selectedCity.phone}`}
+              href={`tel:${BUSINESS_INFO.telephoneRaw}`}
               onClick={() => trackEvent('phone_call_click', { source: `blog_${blog.slug}` })}
               className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl font-bold font-heading text-xs inline-flex items-center gap-1.5"
             >
               <PhoneCall className="w-3.5 h-3.5 text-brand-red" />
-              <span>Call {selectedCity.phone}</span>
+              <span>Call {BUSINESS_INFO.telephone}</span>
             </a>
           </div>
         </section>

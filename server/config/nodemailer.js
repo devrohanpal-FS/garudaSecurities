@@ -1,32 +1,35 @@
 const nodemailer = require('nodemailer');
 
-const createTransporter = () => {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (host && user && pass) {
-    return nodemailer.createTransport({
-      host,
-      port: process.env.SMTP_PORT || 587,
-      secure: process.env.SMTP_PORT == 465,
-      auth: { user, pass },
-    });
-  }
-
-  // Fallback dev transporter log-only
-  return {
-    sendMail: async (mailOptions) => {
-      console.log('----------------------------------------------------');
-      console.log('[DEV MAIL SENDER] Mock Email Triggered:');
-      console.log(`To: ${mailOptions.to}`);
-      console.log(`Subject: ${mailOptions.subject}`);
-      console.log('----------------------------------------------------');
-      return { messageId: 'mock-mail-id-' + Date.now() };
-    },
-  };
+const isSmtpConfigured = () => {
+  const host = (process.env.SMTP_HOST || '').trim();
+  const user = (process.env.SMTP_USER || '').trim();
+  const pass = (process.env.SMTP_PASS || '').trim();
+  if (!host || !user || !pass) return false;
+  if (pass === 'your_app_password_here' || pass === 'YOUR_APP_PASSWORD') return false;
+  return true;
 };
 
-const transporter = createTransporter();
+const createTransporter = () => {
+  if (!isSmtpConfigured()) {
+    return null;
+  }
 
-module.exports = transporter;
+  const port = Number(process.env.SMTP_PORT) || 587;
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST.trim(),
+    port,
+    secure: port === 465,
+    auth: {
+      user: process.env.SMTP_USER.trim(),
+      pass: process.env.SMTP_PASS.replace(/\s+/g, ''),
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+};
+
+module.exports = {
+  createTransporter,
+  isSmtpConfigured,
+};

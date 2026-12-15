@@ -1,7 +1,7 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Enforce HTTPS and non-www canonical host in production
+  # 1. Enforce HTTPS and non-www canonical host in production
   RewriteCond %{HTTP_HOST} ^www\.garudasecurityservices\.in$ [NC]
   RewriteRule ^(.*)$ https://garudasecurityservices.in/$1 [L,R=301]
 
@@ -9,14 +9,28 @@
   RewriteCond %{HTTP_HOST} ^garudasecurityservices\.in$ [NC]
   RewriteRule ^(.*)$ https://garudasecurityservices.in/$1 [L,R=301]
 
-  # Serve existing files and pre-generated route directories directly
+  # 2. Legacy service route 301 redirects to canonical URLs
+  RewriteRule ^services/cctv-installation/?$ /cctv-installation/ [R=301,L]
+  RewriteRule ^services/cctv-repair-services/?$ /cctv-repair-maintenance/ [R=301,L]
+  RewriteRule ^services/cctv-amc-services/?$ /cctv-amc/ [R=301,L]
+  RewriteRule ^services/video-audio-door-phone/?$ /audio-video-door-phones/ [R=301,L]
+  RewriteRule ^services/access-control-system/?$ /access-control-systems/ [R=301,L]
+  RewriteRule ^services/biometric-services/?$ /biometric-attendance-systems/ [R=301,L]
+  RewriteRule ^services/commercial-cctv-installation/?$ /commercial-cctv-solutions/ [R=301,L]
+  RewriteRule ^services/smart-home-integration/?$ /smart-home-integration/ [R=301,L]
+
+  # 3. Enforce trailing slash on existing pre-rendered route directories (prevents duplicate URLs)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+  # 4. Serve existing files and pre-rendered route directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
-
-  # SPA fallback for dynamic client routes
-  RewriteRule ^ /index.html [L]
 </IfModule>
+
+# 5. Return real HTTP 404 status with branded 404.html (prevents Soft 404s)
+ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|png|jpg|jpeg|webp|avif|ico|svg|woff2)$">

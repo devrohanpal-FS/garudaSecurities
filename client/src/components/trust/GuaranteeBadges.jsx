@@ -5,8 +5,8 @@ export const GuaranteeBadges = () => {
   const badges = [
     {
       icon: Award,
-      title: 'ISO 9001:2015 Certified',
-      desc: 'Quality management compliant installation processes',
+      title: '8+ Years Experience',
+      desc: 'Led by Himanshu Pal across Delhi NCR residential & commercial sites',
     },
     {
       icon: ShieldCheck,
@@ -40,7 +40,7 @@ export const GuaranteeBadges = () => {
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-sm text-slate-900">{b.title}</h4>
+                  <h2 className="font-heading font-bold text-sm text-slate-900">{b.title}</h2>
                   <p className="text-xs text-slate-500 mt-0.5">{b.desc}</p>
                 </div>
               </div>

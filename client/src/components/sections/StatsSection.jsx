@@ -5,7 +5,7 @@ import { Building2, ShieldCheck, Clock, Award, ThumbsUp } from 'lucide-react';
 export const StatsSection = () => {
   const countProjects = useCounter(5000, 2500);
   const countCorporate = useCounter(150, 2000);
-  const countYears = useCounter(15, 1500);
+  const countYears = useCounter(8, 1500);
   const countSatisfaction = useCounter(99, 2000);
 
   const stats = [
@@ -23,8 +23,8 @@ export const StatsSection = () => {
     },
     {
       value: `${countYears}+ Years`,
-      label: 'Industry Leadership',
-      desc: '15+ years of domain authority in Delhi NCR',
+      label: 'Industry Experience',
+      desc: '8+ years of hands-on security & CCTV expertise in Delhi NCR',
       icon: Award,
     },
     {

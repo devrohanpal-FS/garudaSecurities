@@ -1,20 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/common/SEOHead';
-import { SEO_SERVICES, SEO_LOCATIONS, STATIC_PAGES_SEO, SITE_URL } from '../data/seoConfig';
+import { SEO_SERVICES, SEO_LOCATIONS, STATIC_PAGES_SEO, SITE_URL, BUSINESS_INFO } from '../data/seoConfig';
 import { getBreadcrumbSchema } from '../utils/schemaGenerator';
 import { useLeadModal } from '../context/LeadModalContext';
-import { useCity } from '../context/CityContext';
 import { trackEvent } from '../utils/analytics';
 import { ChevronRight, CheckCircle2, PhoneCall, MapPin, Calendar } from 'lucide-react';
 
 export const ServicesIndexPage = () => {
   const { openInspectionWithService } = useLeadModal();
-  const { selectedCity } = useCity();
 
   const breadcrumbs = getBreadcrumbSchema([
     { name: 'Home', url: `${SITE_URL}/` },
-    { name: 'Services', url: `${SITE_URL}/services` },
+    { name: 'Services', url: `${SITE_URL}/services/` },
   ]);
 
   return (
@@ -22,7 +20,7 @@ export const ServicesIndexPage = () => {
       <SEOHead
         title={STATIC_PAGES_SEO.servicesIndex.title}
         description={STATIC_PAGES_SEO.servicesIndex.description}
-        canonicalPath="/services"
+        canonicalPath={STATIC_PAGES_SEO.servicesIndex.path}
         schemas={[breadcrumbs]}
       />
 
@@ -35,19 +33,20 @@ export const ServicesIndexPage = () => {
 
         <header className="max-w-3xl space-y-4">
           <span className="text-xs font-extrabold uppercase tracking-widest text-brand-red font-heading">
-            Surveillance, Access Control & Maintenance
+            Surveillance, Access Control &amp; Maintenance
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold font-heading text-slate-900 leading-tight">
-            CCTV, Security & Automation Services in Delhi NCR
+            CCTV &amp; Integrated Security Services in Delhi NCR
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Explore dedicated installation, repair, annual maintenance (AMC), biometric access control, and smart security services engineered for homes, offices, societies, warehouses, and factories.
+            Explore dedicated installation, repair, annual maintenance (AMC), audio/video door phones, biometric attendance, access control, warehouse, industrial, and housing society security solutions across Delhi NCR.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <button
+              type="button"
               onClick={() => {
-                trackEvent('cta_site_survey_click', { source: 'services_index' });
-                openInspectionWithService('Services Index Site Survey');
+                trackEvent('cta_click', { source: 'services_index' });
+                openInspectionWithService('CCTV Camera Installation');
               }}
               className="bg-brand-red hover:bg-brand-redHover text-white px-6 py-3 rounded-xl font-bold font-heading text-sm shadow-md transition-all inline-flex items-center gap-2"
             >
@@ -55,19 +54,19 @@ export const ServicesIndexPage = () => {
               <span>Book Free Site Survey</span>
             </button>
             <a
-              href={`tel:${selectedCity.phone}`}
+              href={`tel:${BUSINESS_INFO.telephoneRaw}`}
               onClick={() => trackEvent('phone_call_click', { source: 'services_index' })}
               className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 px-6 py-3 rounded-xl font-bold font-heading text-sm transition-all inline-flex items-center gap-2"
             >
               <PhoneCall className="w-4 h-4 text-brand-red" />
-              <span>Call {selectedCity.phone}</span>
+              <span>Call {BUSINESS_INFO.telephone}</span>
             </a>
           </div>
         </header>
 
         <section aria-labelledby="all-services-heading" className="space-y-6">
           <h2 id="all-services-heading" className="text-2xl font-extrabold font-heading text-slate-900">
-            All Security Solutions
+            All Security Solutions ({SEO_SERVICES.length})
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {SEO_SERVICES.map((service) => (
@@ -126,7 +125,7 @@ export const ServicesIndexPage = () => {
             Cities We Serve Across Delhi NCR
           </h2>
           <p className="text-sm text-slate-600">
-            Select your city to inspect local installation requirements, nearby service hubs, and dedicated support numbers.
+            Select your city to inspect local installation requirements, nearby service hubs, and booking options.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {SEO_LOCATIONS.map((loc) => (

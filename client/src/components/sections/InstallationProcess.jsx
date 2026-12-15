@@ -106,10 +106,10 @@ export const InstallationProcess = () => {
         {/* Bottom Callout Banner */}
         <div className="mt-16 bg-gradient-to-r from-red-50 via-slate-50 to-red-50 border border-brand-red/20 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-xl font-bold font-heading text-slate-900 flex items-center justify-center sm:justify-start gap-2">
+            <h3 className="text-xl font-bold font-heading text-slate-900 flex items-center justify-center sm:justify-start gap-2">
               <Sparkles className="w-5 h-5 text-amber-500" />
               <span>Ready for a Same-Day Site Inspection?</span>
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600">
               Our engineers carry sample cameras, demonstration kits, and cable samples to your doorstep.
             </p>

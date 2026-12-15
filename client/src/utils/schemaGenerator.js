@@ -6,10 +6,14 @@ export const getOrganizationSchema = () => ({
   '@id': `${SITE_URL}/#organization`,
   name: BUSINESS_INFO.name,
   alternateName: BUSINESS_INFO.alternateName,
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
     url: BUSINESS_INFO.logo,
+  },
+  founder: {
+    '@type': 'Person',
+    name: BUSINESS_INFO.founder,
   },
   email: BUSINESS_INFO.email,
   telephone: BUSINESS_INFO.telephone,

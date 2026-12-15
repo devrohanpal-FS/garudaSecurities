@@ -1,8 +1,13 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/services/cctv-installation", "destination": "/cctv-installation/", "permanent": true },
+    { "source": "/services/cctv-repair-services", "destination": "/cctv-repair-maintenance/", "permanent": true },
+    { "source": "/services/cctv-amc-services", "destination": "/cctv-amc/", "permanent": true },
+    { "source": "/services/video-audio-door-phone", "destination": "/audio-video-door-phones/", "permanent": true },
+    { "source": "/services/access-control-system", "destination": "/access-control-systems/", "permanent": true },
+    { "source": "/services/biometric-services", "destination": "/biometric-attendance-systems/", "permanent": true },
+    { "source": "/services/commercial-cctv-installation", "destination": "/commercial-cctv-solutions/", "permanent": true },
+    { "source": "/services/smart-home-integration", "destination": "/smart-home-integration/", "permanent": true }
   ]
 }

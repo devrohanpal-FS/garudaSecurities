@@ -1,6 +1,8 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { BUSINESS_INFO } from '../../data/seoConfig';
+import { trackEvent } from '../../utils/analytics';
+import { buildWhatsAppHref } from '../common/StickyFloatingButtons';
 import { ContactForm } from '../contact/ContactForm';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
@@ -34,7 +36,7 @@ export const ContactSection = ({ hideSectionHeading = false }) => {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Headquarters Address</h4>
+                  <h3 className="font-heading font-bold text-slate-900 text-xs">Headquarters Address</h3>
                   <p className="text-slate-700 text-xs mt-0.5">
                     {BUSINESS_INFO.fullAddress}
                   </p>
@@ -49,14 +51,21 @@ export const ContactSection = ({ hideSectionHeading = false }) => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Direct Phone &amp; WhatsApp</h4>
-                  <a href={`tel:${selectedCity.phone}`} className="text-slate-900 font-extrabold text-sm hover:text-brand-red block">
-                    {selectedCity.phone}
+                  <h3 className="font-heading font-bold text-slate-900 text-xs">Direct Phone &amp; WhatsApp</h3>
+                  <a
+                    href={`tel:${BUSINESS_INFO.telephoneRaw}`}
+                    onClick={() => trackEvent('phone_call_click', { source: 'contact_section' })}
+                    className="text-slate-900 font-extrabold text-sm hover:text-brand-red block"
+                  >
+                    {BUSINESS_INFO.telephone}
                   </a>
                   <a
-                    href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
+                    href={buildWhatsAppHref(
+                      'Hello Garuda Security Services,\nI am interested in your CCTV/security solutions.\nPlease contact me regarding pricing and installation.'
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { source: 'contact_section' })}
                     className="text-emerald-700 font-semibold text-[11px] hover:underline inline-block mt-0.5"
                   >
                     WhatsApp: {BUSINESS_INFO.whatsappDisplay}
@@ -69,8 +78,12 @@ export const ContactSection = ({ hideSectionHeading = false }) => {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Email Desk</h4>
-                  <a href={`mailto:${BUSINESS_INFO.email}`} className="text-slate-700 text-xs hover:text-brand-red">
+                  <h3 className="font-heading font-bold text-slate-900 text-xs">Email Desk</h3>
+                  <a
+                    href={`mailto:${BUSINESS_INFO.email}`}
+                    onClick={() => trackEvent('email_click', { source: 'contact_section' })}
+                    className="text-slate-700 text-xs hover:text-brand-red break-all"
+                  >
                     {BUSINESS_INFO.email}
                   </a>
                   <p className="text-slate-500 text-[11px]">Quotes & AMC Enquiries</p>
@@ -82,7 +95,7 @@ export const ContactSection = ({ hideSectionHeading = false }) => {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-slate-900 text-xs">Working Hours &amp; Breakdown</h4>
+                  <h3 className="font-heading font-bold text-slate-900 text-xs">Working Hours &amp; Support</h3>
                   <p className="text-slate-700 text-xs">{BUSINESS_INFO.workingHoursDisplay}</p>
                   <p className="text-emerald-600 text-[11px] font-bold">24x7 Emergency AMC Line Active</p>
                 </div>

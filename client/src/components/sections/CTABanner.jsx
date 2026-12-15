@@ -1,6 +1,7 @@
 import React from 'react';
 import { useCity } from '../../context/CityContext';
 import { useLeadModal } from '../../context/LeadModalContext';
+import { BUSINESS_INFO } from '../../data/seoConfig';
 import { trackEvent } from '../../utils/analytics';
 import { PhoneCall, Calendar, ShieldCheck } from 'lucide-react';
 
@@ -30,7 +31,11 @@ export const CTABanner = () => {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
             <button
-              onClick={() => openInspectionWithService('CTA Light Banner Primary')}
+              type="button"
+              onClick={() => {
+                trackEvent('cta_click', { source: 'cta_banner', city: selectedCity.name });
+                openInspectionWithService('CCTV Camera Installation');
+              }}
               className="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-900 px-8 py-4 rounded-xl text-base font-extrabold font-heading shadow-2xl hover:scale-105 transition-all flex items-center justify-center gap-2"
             >
               <Calendar className="w-5 h-5 text-brand-red" />
@@ -38,12 +43,12 @@ export const CTABanner = () => {
             </button>
 
             <a
-              href={`tel:${selectedCity.phone}`}
+              href={`tel:${BUSINESS_INFO.telephoneRaw}`}
               onClick={() => trackEvent('phone_call_click', { source: 'cta_banner', city: selectedCity.name })}
               className="w-full sm:w-auto bg-slate-900 hover:bg-slate-950 border border-slate-800 text-white px-7 py-4 rounded-xl text-base font-extrabold font-heading transition-all flex items-center justify-center gap-2 shadow-lg"
             >
-              <PhoneCall className="w-5 h-5 text-brand-red animate-bounce" />
-              <span>Call Senior Expert</span>
+              <PhoneCall className="w-5 h-5 text-brand-red" />
+              <span>Call {BUSINESS_INFO.telephone}</span>
             </a>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { getBreadcrumbSchema, getLocalBusinessSchema, getServiceSchema } from '.
 import { ContactForm } from '../components/contact/ContactForm';
 import { useLeadModal } from '../context/LeadModalContext';
 import { trackEvent } from '../utils/analytics';
+import { buildWhatsAppHref } from '../components/common/StickyFloatingButtons';
 import { MapPin, PhoneCall, MessageSquare, CheckCircle2, ChevronRight, Calendar } from 'lucide-react';
 
 export const LocationLandingPage = ({ locationId }) => {
@@ -34,7 +35,11 @@ export const LocationLandingPage = ({ locationId }) => {
   const nearbyLocations = SEO_LOCATIONS.filter((l) =>
     location.nearbyLocations.includes(l.id)
   );
-  const featuredServices = SEO_SERVICES.slice(0, 5);
+  const featuredServices = SEO_SERVICES.slice(0, 6);
+
+  const whatsappHref = buildWhatsAppHref(
+    `Hello Garuda Security Services,\nI am looking for CCTV installation and security solutions in ${location.cityName}.\nPlease contact me regarding pricing and a site visit.`
+  );
 
   return (
     <div className="pt-28 pb-20 bg-slate-50 text-slate-900 min-h-screen">
@@ -81,9 +86,10 @@ export const LocationLandingPage = ({ locationId }) => {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <button
+              type="button"
               onClick={() => {
-                trackEvent('cta_site_survey_click', { city: location.cityName });
-                openInspectionWithService(`CCTV Site Survey - ${location.cityName}`);
+                trackEvent('cta_click', { source: 'location_hero', city: location.cityName });
+                openInspectionWithService('CCTV Camera Installation');
               }}
               className="bg-brand-red hover:bg-brand-redHover text-white px-6 py-3.5 rounded-xl font-bold font-heading text-sm shadow-md transition-all inline-flex items-center gap-2"
             >
@@ -91,15 +97,15 @@ export const LocationLandingPage = ({ locationId }) => {
               <span>Book Site Survey in {location.cityName}</span>
             </button>
             <a
-              href={`tel:${location.phone}`}
+              href={`tel:${BUSINESS_INFO.telephoneRaw}`}
               onClick={() => trackEvent('phone_call_click', { city: location.cityName })}
               className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3.5 rounded-xl font-bold font-heading text-sm transition-all inline-flex items-center gap-2"
             >
               <PhoneCall className="w-4 h-4 text-brand-red" />
-              <span>Call {location.phone}</span>
+              <span>Call {BUSINESS_INFO.telephone}</span>
             </a>
             <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(`Hi Garuda Security Services, I need CCTV installation in ${location.cityName}`)}`}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_click', { city: location.cityName })}
@@ -115,7 +121,7 @@ export const LocationLandingPage = ({ locationId }) => {
         <section aria-labelledby="local-req-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
             <h2 id="local-req-heading" className="text-2xl font-extrabold font-heading text-slate-900">
-              Local Security & Installation Requirements in {location.cityName}
+              Local Security &amp; Installation Requirements in {location.cityName}
             </h2>
             <ul className="space-y-3">
               {location.requirements.map((req, idx) => (
@@ -160,11 +166,11 @@ export const LocationLandingPage = ({ locationId }) => {
                 Security Services Available in {location.cityName}
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                Explore dedicated installation, repair, AMC, and access control solutions.
+                Explore dedicated installation, repair, AMC, door phones, and access control solutions.
               </p>
             </div>
-            <Link to="/services" className="text-xs font-bold text-brand-red hover:underline inline-flex items-center gap-1">
-              <span>View All Services</span>
+            <Link to="/services/" className="text-xs font-bold text-brand-red hover:underline inline-flex items-center gap-1">
+              <span>View All 12 Services</span>
               <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
@@ -188,7 +194,7 @@ export const LocationLandingPage = ({ locationId }) => {
           </div>
         </section>
 
-        {/* Local FAQs (UI only, no FAQPage schema per Google guidelines) */}
+        {/* Local FAQs */}
         <section aria-labelledby="city-faq-heading" className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5">
           <h2 id="city-faq-heading" className="text-2xl font-extrabold font-heading text-slate-900">
             Frequently Asked Questions — {location.cityName}
@@ -210,7 +216,7 @@ export const LocationLandingPage = ({ locationId }) => {
               Request CCTV Quote in {location.cityName}
             </h2>
             <p className="text-sm text-slate-600">
-              Our headquarters is located at {BUSINESS_INFO.fullAddress}, supporting site visits across {location.cityName} and neighboring NCR cities.
+              Our headquarters is located at {BUSINESS_INFO.fullAddress}, supporting site visits across {location.cityName} and neighboring Delhi NCR cities.
             </p>
             <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
               <h3 className="text-sm font-bold font-heading text-slate-900">Nearby NCR Service Areas</h3>
@@ -228,8 +234,9 @@ export const LocationLandingPage = ({ locationId }) => {
               </div>
             </div>
           </div>
+
           <div className="lg:col-span-7">
-            <ContactForm prefilledServiceDefault={`CCTV Installation - ${location.cityName}`} />
+            <ContactForm prefilledServiceDefault="CCTV Camera Installation" />
           </div>
         </section>
       </div>
