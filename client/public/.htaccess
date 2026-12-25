@@ -19,6 +19,13 @@
   RewriteRule ^services/commercial-cctv-installation/?$ /commercial-cctv-solutions/ [R=301,L]
   RewriteRule ^services/smart-home-integration/?$ /smart-home-integration/ [R=301,L]
 
+  # 2b. Route /api/health and /api/leads to Hostinger PHP SMTP endpoints (no external server needed)
+  RewriteRule ^api/health/?$ /api/health.php [L]
+  RewriteRule ^api/leads/?$ /api/leads.php [L]
+
+  # Block direct web access to API config files
+  RewriteRule ^api/config\.(local|example)\.php$ - [F,L]
+
   # 3. Enforce trailing slash on existing pre-rendered route directories (prevents duplicate URLs)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+[^/])$ /$1/ [R=301,L]

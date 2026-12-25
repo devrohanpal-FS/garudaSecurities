@@ -1,6 +1,9 @@
 # Contact Form & Email Delivery Setup Guide
 
-All website enquiry forms ([`client/src/components/contact/ContactForm.jsx`](client/src/components/contact/ContactForm.jsx)) submit `POST /api/leads` to the Express backend ([`server/controllers/leadController.js`](server/controllers/leadController.js)), which validates the submission, protects against spam/duplicates, and sends an HTML email via Nodemailer to `garudasecurityservices2026@gmail.com`.
+All website enquiry forms ([`client/src/components/contact/ContactForm.jsx`](client/src/components/contact/ContactForm.jsx)) submit `POST /api/leads`. You can serve `/api/leads` and `/api/health` in either of two ways:
+
+- **Option A (Recommended on Hostinger Shared Hosting — No Separate Node Server):** Ready-to-run PHP SMTP endpoints are included at `client/public/api/health.php` and `client/public/api/leads.php` (routed cleanly via `client/public/.htaccess`). After uploading `client/dist/` to `public_html/`, copy `public_html/api/config.example.php` → `public_html/api/config.local.php` and fill in your **new 16-char Gmail App Password** (`config.local.php` is gitignored and blocked from direct web access by `.htaccess`). Verify `https://garudasecurityservices.in/api/health` returns `"emailConfigured": true`.
+- **Option B (Separate Node/Express Backend):** Deploy `server/` ([`server/controllers/leadController.js`](server/controllers/leadController.js)) on Render/Railway/Hostinger Node and set `VITE_API_URL=https://<backend-domain>/api` when building `client/`.
 
 ---
 

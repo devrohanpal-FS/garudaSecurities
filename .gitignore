@@ -12,6 +12,9 @@ build/
 .env
 .env.local
 server/.env
+client/.env.production
+client/public/api/config.local.php
+**/api/config.local.php
 
 # Logs and OS temp files
 *.log
