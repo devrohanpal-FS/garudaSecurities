@@ -151,6 +151,12 @@ export const Footer = () => {
                   <span>Housing Society CCTV</span>
                 </Link>
               </li>
+              <li>
+                <Link to="/smart-home-integration/" className="hover:text-brand-red transition-colors flex items-center gap-1.5">
+                  <ChevronRight className="w-3 h-3 text-brand-red" />
+                  <span>Smart Home Integration</span>
+                </Link>
+              </li>
             </ul>
           </div>
 

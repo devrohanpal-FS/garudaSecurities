@@ -10,7 +10,7 @@ import {
   SEO_LOCATIONS,
   STATIC_PAGES_SEO,
 } from '../src/data/seoConfig.js';
-import { blogsData } from '../src/data/blogsData.js';
+import { blogsData, getBlogPath } from '../src/data/blogsData.js';
 import {
   getOrganizationSchema,
   getWebSiteSchema,
@@ -18,6 +18,7 @@ import {
   getServiceSchema,
   getBreadcrumbSchema,
   getArticleSchema,
+  getFAQSchema,
 } from '../src/utils/schemaGenerator.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -190,11 +191,31 @@ const buildRouteEntries = () => {
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Blog', url: `${SITE_URL}${STATIC_PAGES_SEO.blogIndex.path}` },
         ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: STATIC_PAGES_SEO.blogIndex.title,
+          description: STATIC_PAGES_SEO.blogIndex.description,
+          url: `${SITE_URL}${STATIC_PAGES_SEO.blogIndex.path}`,
+          inLanguage: 'en-IN',
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: blogsData.length,
+            itemListElement: blogsData.slice(0, 40).map((blog, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${SITE_URL}${getBlogPath(blog)}`,
+              name: blog.title,
+            })),
+          },
+        },
       ],
     },
     ...blogsData.map((blog) => {
-      const blogPath = `/blog/${blog.slug}/`;
+      const blogPath = getBlogPath(blog);
       const url = `${SITE_URL}${blogPath}`;
+      const wordCount = blog.content.trim().split(/\s+/).filter(Boolean).length;
+      const faqSchema = blog.faqs?.length ? getFAQSchema(blog.faqs) : null;
       return {
         path: blogPath,
         title: blog.seoTitle || `${blog.title} | ${SITE_NAME}`,
@@ -202,9 +223,9 @@ const buildRouteEntries = () => {
         ogType: 'article',
         ogImage: blog.image,
         indexable: true,
-        priority: '0.7',
+        priority: blog.isRootPage ? '0.8' : '0.7',
         changefreq: 'monthly',
-        lastmod: blog.publishedAt || todayIso,
+        lastmod: blog.updatedAt || blog.publishedAt || todayIso,
         schemas: [
           getBreadcrumbSchema([
             { name: 'Home', url: `${SITE_URL}/` },
@@ -217,9 +238,14 @@ const buildRouteEntries = () => {
             url,
             image: blog.image,
             datePublished: blog.publishedAt,
+            dateModified: blog.updatedAt || blog.publishedAt,
             authorName: blog.author,
+            keywords: blog.keywords,
+            articleSection: blog.category,
+            wordCount,
           }),
-        ],
+          faqSchema,
+        ].filter(Boolean),
       };
     }),
     {

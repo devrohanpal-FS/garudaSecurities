@@ -108,10 +108,14 @@ export const getArticleSchema = ({
   url,
   image,
   datePublished,
+  dateModified,
   authorName,
+  keywords,
+  articleSection,
+  wordCount,
 }) => ({
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'BlogPosting',
   headline: title,
   description,
   mainEntityOfPage: {
@@ -120,10 +124,14 @@ export const getArticleSchema = ({
   },
   ...(image ? { image: [image] } : {}),
   datePublished,
-  dateModified: datePublished,
+  dateModified: dateModified || datePublished,
+  ...(articleSection ? { articleSection } : {}),
+  ...(keywords && keywords.length ? { keywords: keywords.join(', ') } : {}),
+  ...(wordCount ? { wordCount } : {}),
   author: {
-    '@type': 'Person',
+    '@type': authorName?.includes('Himanshu') ? 'Person' : 'Organization',
     name: authorName,
+    url: `${SITE_URL}/about/`,
   },
   publisher: {
     '@type': 'Organization',
@@ -133,4 +141,21 @@ export const getArticleSchema = ({
       url: BUSINESS_INFO.logo,
     },
   },
+  inLanguage: 'en-IN',
 });
+
+export const getFAQSchema = (faqs = []) => {
+  if (!faqs || faqs.length === 0) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+};

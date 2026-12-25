@@ -1254,9 +1254,9 @@ export const STATIC_PAGES_SEO = {
   },
   blogIndex: {
     path: '/blog/',
-    title: 'CCTV & Security System Buying Guides | Garuda Security',
+    title: 'CCTV, Door Phone, Smart Home & Biometric Guides | Garuda',
     description:
-      'Read practical guides on 4K IP vs HD cameras, touchless biometric attendance, and commercial fire & access control compliance in India.',
+      'Explore 49+ practical buying guides covering CCTV cameras, audio/video door phones, smart home automation, digital locks, and biometric attendance in Delhi NCR.',
   },
   contact: {
     path: '/contact/',

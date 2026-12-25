@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useLeadModal } from '../../context/LeadModalContext';
-import { X, Calendar, Clock, User } from 'lucide-react';
+import { getBlogPath } from '../../data/blogsData';
+import { X, Calendar, Clock, User, ArrowRight } from 'lucide-react';
 
 export const BlogDetailModal = () => {
   const { activeBlogModal, setActiveBlogModal, openInspectionWithService } = useLeadModal();
@@ -8,6 +10,15 @@ export const BlogDetailModal = () => {
   if (!activeBlogModal) return null;
 
   const blog = activeBlogModal;
+  const blogPath = getBlogPath(blog);
+  const plainPreview = blog.content
+    .replace(/^#{1,4}\s+/gm, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*/g, '')
+    .replace(/^\s*>\s*/gm, '')
+    .replace(/^\|.*\|$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -20,7 +31,7 @@ export const BlogDetailModal = () => {
         </button>
 
         <div className="relative h-64 sm:h-80 overflow-hidden bg-slate-100">
-          <img src={blog.image} alt={blog.title} className="w-full h-full object-cover" />
+          <img src={blog.image} alt={blog.imageAlt || blog.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 space-y-2">
             <span className="text-xs font-bold text-white uppercase tracking-wider bg-brand-red px-3 py-1 rounded-md font-heading shadow-xs">
@@ -30,7 +41,7 @@ export const BlogDetailModal = () => {
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-6 max-h-[55vh] overflow-y-auto">
+        <div className="p-6 sm:p-8 space-y-5 max-h-[52vh] overflow-y-auto">
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-b border-slate-100 pb-4">
             <span className="flex items-center gap-1.5 text-slate-800 font-bold">
               <User className="w-4 h-4 text-brand-red" />
@@ -42,17 +53,28 @@ export const BlogDetailModal = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-slate-400" />
-              Published: {blog.publishedAt}
+              Updated: {blog.updatedAt || blog.publishedAt}
             </span>
           </div>
 
-          <div className="text-slate-700 text-xs sm:text-sm leading-relaxed space-y-4 font-sans whitespace-pre-line">
-            {blog.content}
+          <p className="text-sm font-medium text-slate-800 border-l-4 border-brand-red pl-3 leading-relaxed">
+            {blog.excerpt}
+          </p>
+
+          <div className="text-slate-700 text-xs sm:text-sm leading-relaxed space-y-4 font-sans whitespace-pre-line line-clamp-[14]">
+            {plainPreview}
           </div>
         </div>
 
-        <div className="p-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-          <span className="text-xs text-slate-500">GarudaSecurities Security Knowledge Desk</span>
+        <div className="p-5 sm:p-6 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to={blogPath}
+            onClick={() => setActiveBlogModal(null)}
+            className="text-xs font-bold font-heading text-brand-red hover:underline inline-flex items-center gap-1.5"
+          >
+            <span>Open Full Guide (with Tables &amp; FAQs)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
           <button
             onClick={() => {
               setActiveBlogModal(null);

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CityProvider } from './context/CityContext';
 import { LeadModalProvider } from './context/LeadModalContext';
 import { LEGACY_SERVICE_REDIRECTS, SEO_SERVICES } from './data/seoConfig';
+import { blogsData, getBlogPath } from './data/blogsData';
 
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -113,6 +114,26 @@ function App() {
               <Route path="/blog" element={<Navigate to="/blog/" replace />} />
               <Route path="/blog/:slug/" element={<BlogDetailPage />} />
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
+
+              {/* Root-level SEO Blog / Guide Pages */}
+              {blogsData
+                .filter((blog) => blog.path)
+                .map((blog) => {
+                  const canonicalBlogPath = getBlogPath(blog);
+                  const noSlashPath = canonicalBlogPath.replace(/\/+$/, '');
+                  return (
+                    <React.Fragment key={blog.id}>
+                      <Route
+                        path={canonicalBlogPath}
+                        element={<BlogDetailPage blogSlug={blog.slug} />}
+                      />
+                      <Route
+                        path={noSlashPath}
+                        element={<Navigate to={canonicalBlogPath} replace />}
+                      />
+                    </React.Fragment>
+                  );
+                })}
               <Route path="/contact/" element={<ContactPage />} />
               <Route path="/contact" element={<Navigate to="/contact/" replace />} />
               <Route path="/privacy-policy/" element={<LegalPage type="privacy" />} />

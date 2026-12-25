@@ -9,7 +9,27 @@ const distDir = path.resolve(__dirname, '../dist');
 
 const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
 const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-assert.equal(locs.length, 28, `Expected 28 indexable URLs in sitemap.xml, found ${locs.length}`);
+assert.equal(locs.length, 74, `Expected 74 indexable URLs in sitemap.xml, found ${locs.length}`);
+
+const requiredRootBlogs = [
+  'https://garudasecurityservices.in/cctv-installation-delhi/',
+  'https://garudasecurityservices.in/cctv-installation-noida/',
+  'https://garudasecurityservices.in/cctv-installation-ghaziabad/',
+  'https://garudasecurityservices.in/cctv-amc-services-delhi-ncr/',
+  'https://garudasecurityservices.in/access-control-system-installation/',
+  'https://garudasecurityservices.in/video-door-phone-installation/',
+];
+
+const requiredCategoryHubSamples = [
+  'https://garudasecurityservices.in/blog/best-cctv-camera-for-home-security-delhi-ncr/',
+  'https://garudasecurityservices.in/blog/best-video-door-phone-systems-modern-homes/',
+  'https://garudasecurityservices.in/blog/what-is-smart-home-automation-how-it-works/',
+  'https://garudasecurityservices.in/blog/best-biometric-attendance-machines-for-offices/',
+];
+
+for (const blogLoc of [...requiredRootBlogs, ...requiredCategoryHubSamples]) {
+  assert.ok(locs.includes(blogLoc), `Missing required blog URL in sitemap: ${blogLoc}`);
+}
 
 const titles = new Map();
 const descs = new Map();
