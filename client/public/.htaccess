@@ -24,8 +24,9 @@
   RewriteRule ^api/leads/?$ /api/leads.php [L]
   RewriteRule ^api/google-reviews/?$ /api/google-reviews.php [L]
 
-  # Block direct web access to API config files
-  RewriteRule ^api/config\.(local|example)\.php$ - [F,L]
+  # Block direct web access to API config & bootstrap files
+  RewriteRule ^api/(config\.(local|example)|bootstrap)\.php$ - [F,L]
+  RewriteRule ^config\.local\.php$ - [F,L]
 
   # 3. Enforce trailing slash on existing pre-rendered route directories (prevents duplicate URLs)
   RewriteCond %{REQUEST_FILENAME} -d

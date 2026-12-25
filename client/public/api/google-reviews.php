@@ -1,34 +1,11 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/bootstrap.php';
+
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: public, max-age=1800');
-
-function garuda_reviews_load_config(): array {
-    $localFile = __DIR__ . '/config.local.php';
-    $fileCfg = is_file($localFile) ? (require $localFile) : [];
-    if (!is_array($fileCfg)) {
-        $fileCfg = [];
-    }
-
-    $get = static function (string $key, string $default = '') use ($fileCfg): string {
-        $envVal = getenv($key);
-        if ($envVal !== false && trim((string)$envVal) !== '') {
-            return trim((string)$envVal);
-        }
-        if (isset($fileCfg[$key]) && is_string($fileCfg[$key]) && trim($fileCfg[$key]) !== '') {
-            return trim($fileCfg[$key]);
-        }
-        return $default;
-    };
-
-    return [
-        'GOOGLE_PROFILE_URL' => $get('GOOGLE_PROFILE_URL', 'https://share.google/c4AbkUCrvzEUIKk1A'),
-        'GOOGLE_PLACE_ID' => $get('GOOGLE_PLACE_ID', ''),
-        'GOOGLE_PLACES_API_KEY' => $get('GOOGLE_PLACES_API_KEY', ''),
-    ];
-}
 
 function garuda_reviews_configured(array $cfg): bool {
     if ($cfg['GOOGLE_PLACE_ID'] === '' || $cfg['GOOGLE_PLACES_API_KEY'] === '') {
@@ -47,7 +24,7 @@ function garuda_reviews_configured(array $cfg): bool {
     return true;
 }
 
-$cfg = garuda_reviews_load_config();
+$cfg = garuda_load_config();
 if (!garuda_reviews_configured($cfg)) {
     echo json_encode([
         'configured' => false,
