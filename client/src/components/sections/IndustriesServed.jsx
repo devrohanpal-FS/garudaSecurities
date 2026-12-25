@@ -65,7 +65,7 @@ export const IndustriesServed = () => {
     {
       icon: ShoppingBag,
       name: 'Retail Stores & Malls',
-      image: 'https://images.unsplash.com/photo-1534723480140-5e8e8fa2bc55?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80',
       description: 'Cash register audio cameras, aisle heat-mapping, and anti-theft burglar siren alerts.',
       features: ['Cash Counter High Resolution Audio Cameras', 'Store Aisle Heat Mapping Analytics', 'Shutter Break Alarm Sirens', 'Footfall Counting Cameras'],
     },

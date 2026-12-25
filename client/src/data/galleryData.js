@@ -45,7 +45,7 @@ export const galleryData = [
     category: 'School',
     location: 'Greater Noida West',
     camerasInstalled: 64,
-    beforeImage: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80',
+    beforeImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
     afterImage: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80',
     description: 'Classroom & playground monitoring console for principal office with parent access security.',
   },
@@ -56,7 +56,7 @@ export const galleryData = [
     location: 'Faridabad Sector 15',
     camerasInstalled: 16,
     beforeImage: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1534723480140-5e8e8fa2bc55?auto=format&fit=crop&w=800&q=80',
+    afterImage: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80',
     description: 'Cash counter 4K audio cameras, aisle wide-angle coverage, and anti-theft burglar hooter.',
   },
 ];

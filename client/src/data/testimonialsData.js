@@ -58,7 +58,7 @@ export const videoTestimonialsData = [
     id: 'vid-2',
     clientName: 'Kavita Chawla (School Principal)',
     location: 'Greater Noida West',
-    thumbnail: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80',
+    thumbnail: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     title: '64-Channel Campus Security & Central Control Desk Review',
   },

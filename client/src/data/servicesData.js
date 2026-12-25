@@ -50,7 +50,7 @@ export const servicesData = [
     shortDescription: 'Touchless facial recognition, fingerprint scanners & HR payroll attendance integration.',
     fullDescription: 'High-speed biometric attendance and access terminals supporting touchless face recognition, fingerprint scanning, RFID smart cards, and automated payroll export.',
     icon: 'Fingerprint',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
     popular: true,
     features: ['Touchless 3D Live Face Recognition', 'Anti-Spoof Fingerprint Sensors', 'Automated HR & Payroll Excel Export', 'Multi-Branch Cloud Sync'],
     benefits: ['Eliminate buddy punching across offices & plants', 'Automate shift rostering and monthly payroll', 'Combine attendance logging with door locks'],

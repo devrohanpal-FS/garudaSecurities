@@ -469,7 +469,7 @@ export const SEO_SERVICES = [
       'HR payroll biometric integration',
     ],
     category: 'Biometrics & Attendance',
-    image: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
     imageAlt: 'Touchless facial recognition biometric attendance terminal installed at office gate',
     intro:
       'Eliminate buddy punching and time-consuming manual registers with fast touchless facial recognition and optical fingerprint attendance terminals. Garuda Security Services supplies, installs, and configures biometric attendance systems for offices, factories, schools, and clinics across Delhi NCR.',

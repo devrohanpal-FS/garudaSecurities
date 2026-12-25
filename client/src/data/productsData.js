@@ -24,7 +24,7 @@ export const productsData = [
     category: 'CCTV Camera',
     brand: 'CP Plus',
     resolution: '5MP HD',
-    image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80',
     popular: true,
     specs: [
       { key: 'Resolution', value: '2592 x 1944 (5 Megapixel)' },

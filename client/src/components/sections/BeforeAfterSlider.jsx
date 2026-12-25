@@ -49,7 +49,7 @@ export const BeforeAfterSlider = () => {
               style={{ width: `${sliderPosition}%` }}
             >
               <img
-                src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
                 alt="Unorganized loose CCTV cabling before conduit installation"
                 width="1200"
                 height="675"
