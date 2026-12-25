@@ -14,4 +14,9 @@ return [
     'CONTACT_EMAIL' => 'garudasecurityservices2026@gmail.com',
     'FROM_NAME' => 'Garuda Security Services',
     'SEND_CUSTOMER_THANK_YOU' => true,
+
+    // Optional: Live Google Business Profile Reviews via Google Places API (New)
+    'GOOGLE_PROFILE_URL' => 'https://share.google/c4AbkUCrvzEUIKk1A',
+    'GOOGLE_PLACE_ID' => 'REPLACE_WITH_GOOGLE_PLACE_ID',
+    'GOOGLE_PLACES_API_KEY' => 'REPLACE_WITH_GOOGLE_PLACES_API_KEY',
 ];

@@ -19,9 +19,10 @@
   RewriteRule ^services/commercial-cctv-installation/?$ /commercial-cctv-solutions/ [R=301,L]
   RewriteRule ^services/smart-home-integration/?$ /smart-home-integration/ [R=301,L]
 
-  # 2b. Route /api/health and /api/leads to Hostinger PHP SMTP endpoints (no external server needed)
+  # 2b. Route /api/* endpoints to Hostinger PHP handlers (no external server needed)
   RewriteRule ^api/health/?$ /api/health.php [L]
   RewriteRule ^api/leads/?$ /api/leads.php [L]
+  RewriteRule ^api/google-reviews/?$ /api/google-reviews.php [L]
 
   # Block direct web access to API config files
   RewriteRule ^api/config\.(local|example)\.php$ - [F,L]

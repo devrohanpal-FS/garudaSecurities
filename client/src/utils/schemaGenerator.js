@@ -7,6 +7,7 @@ export const getOrganizationSchema = () => ({
   name: BUSINESS_INFO.name,
   alternateName: BUSINESS_INFO.alternateName,
   url: `${SITE_URL}/`,
+  ...(BUSINESS_INFO.googleProfileUrl ? { sameAs: [BUSINESS_INFO.googleProfileUrl] } : {}),
   logo: {
     '@type': 'ImageObject',
     url: BUSINESS_INFO.logo,

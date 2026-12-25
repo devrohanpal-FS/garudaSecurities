@@ -14,6 +14,7 @@ export const BUSINESS_INFO = {
   telephoneRaw: '+918766269731',
   whatsappNumber: '918766269731',
   whatsappDisplay: '+91 87662 69731',
+  googleProfileUrl: 'https://share.google/c4AbkUCrvzEUIKk1A',
   email: 'garudasecurityservices2026@gmail.com',
   fullAddress: 'E-70, DCM Colony, Nathupura, Delhi - 110084',
   address: {
